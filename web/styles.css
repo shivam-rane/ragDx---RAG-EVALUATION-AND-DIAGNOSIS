@@ -97,7 +97,7 @@ body {
 }
 
 .wrap {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 0 96px;
   border-left: var(--bw) solid var(--border);
@@ -105,7 +105,7 @@ body {
   min-height: 100vh;
 }
 
-/* ---- themed native elements: scrollbars (kill the bright OS bars) -------- */
+/* ---- themed native scrollbars (kill the bright OS bars on dark) ---------- */
 * { scrollbar-width: thin; scrollbar-color: var(--text-dim) var(--surface); }
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: var(--surface); }
@@ -328,59 +328,9 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 /* ============================================================================
    PANELS / CONFIG / INPUT
    ========================================================================== */
-.panel { background: var(--surface); border: var(--bw) solid var(--border); padding: 20px 24px; }
+.panel { background: var(--surface); border: var(--bw) solid var(--border); padding: 24px 30px; }
 
-/* ============================================================================
-   SPLIT WORKSPACE — fixed sidebar (controls) + wide right panel (results)
-   ========================================================================== */
-.workspace {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  align-items: start;
-}
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 24px;
-  border-right: var(--bw) solid var(--border);
-  position: sticky;
-  top: 0;
-  align-self: start;
-  max-height: 100vh;
-  overflow-y: auto;
-}
-.workpanel { padding: 28px 28px 40px; min-width: 0; }
-
-/* config + input live in the sidebar now — drop their old page margins */
-.config { margin: 0; }
-.config .panel, .config { background: var(--surface); }
-.input { margin: 0; }
-.results { margin: 0; }
-
-/* stack the readouts in the narrow sidebar; let long URLs/model ids wrap */
-.sidebar .readouts { flex-direction: column; gap: 6px; }
-.sidebar .kv { overflow-wrap: anywhere; }
-
-/* empty right-panel state (shown until a run produces results) */
-.empty-state {
-  display: none;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 320px;
-  color: var(--text-muted);
-}
-.empty-state .signal { width: 100%; max-width: 440px; }
-.empty-hint { max-width: 38ch; font-size: 14px; line-height: 1.55; margin: 0; }
-.empty-hint strong { color: var(--text); }
-/* show it only when there are no results AND we're not on the Validation tab */
-.workpanel:has(> #results[hidden]):has(> [data-panel="validation"][hidden]) > .empty-state {
-  display: flex;
-}
-
+.config { margin: 28px 40px; }
 .config .eyebrow { margin-bottom: 12px; }
 .readouts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 14px; }
 .kv { font-family: var(--mono); font-size: 12px; }
@@ -396,10 +346,11 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 .check-state.err { color: var(--fault-generation); }
 .check-state .lead { letter-spacing: 0.08em; font-weight: 700; }
 
+.input { margin: 0 40px 28px; }
 .input .eyebrow { margin-bottom: 10px; }
 
-/* vertical mode switcher (stacked list in the sidebar) */
-.modes { display: flex; flex-direction: column; border: var(--bw) solid var(--border); margin-bottom: 16px; }
+/* segmented mode toggle */
+.modes { display: inline-flex; border: var(--bw) solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
 .mode {
   font-family: var(--mono);
   font-size: 12px;
@@ -407,13 +358,11 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   color: var(--text-muted);
   background: var(--surface);
   border: none;
-  border-bottom: var(--bw) solid var(--border);
-  padding: 11px 14px;
+  border-right: var(--bw) solid var(--border);
+  padding: 9px 16px;
   cursor: pointer;
-  text-align: left;
-  width: 100%;
 }
-.mode:last-child { border-bottom: none; }
+.mode:last-child { border-right: none; }
 .mode:hover { color: var(--text); }
 .mode[aria-selected="true"] { color: var(--on-accent); background: var(--accent); font-weight: 700; }
 
@@ -554,7 +503,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* ============================================================================
    RESULTS — summary
    ========================================================================== */
-.summary { margin-bottom: 26px; padding: 28px 24px; }
+.results { margin: 0 40px; padding-top: 8px; }
+
+.summary { margin-bottom: 26px; padding: 32px 36px; }
 .summary .verdict-eyebrow {
   font-family: var(--mono); font-size: 12px; font-weight: 600;
   letter-spacing: 0.08em; color: var(--accent); margin-bottom: 12px;
@@ -598,7 +549,7 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .card-bar {
   display: flex; align-items: center; justify-content: space-between;
   background: var(--rule); color: var(--on-fault);
-  padding: 9px 16px;
+  padding: 11px 22px;
   border-bottom: var(--bw) solid var(--border);
 }
 .card[data-verdict="healthy"] .card-bar { color: var(--on-accent); }
@@ -607,8 +558,8 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* healthy/collapsed cards: header is a clickable toggle */
 .card.is-collapsed .card-bar { cursor: pointer; }
 
-.card-body { padding: 18px 16px; }
-.card.is-collapsed .card-body { padding: 16px; }
+.card-body { padding: 24px 28px; }
+.card.is-collapsed .card-body { padding: 18px 22px; }
 
 .question { font-family: var(--sans); font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--text); }
 .card-body .question { margin-bottom: 18px; }
@@ -718,22 +669,10 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* ============================================================================
    RESPONSIVE
    ========================================================================== */
-/* stack the workspace (sidebar above results) on narrow widths */
-@media (max-width: 900px) {
-  .workspace { grid-template-columns: 1fr; }
-  .sidebar {
-    position: static;
-    max-height: none;
-    overflow-y: visible;
-    border-right: none;
-    border-bottom: var(--bw) solid var(--border);
-  }
-}
-
 @media (max-width: 760px) {
   .wrap { border-left: none; border-right: none; }
   .masthead, .hero, .stat-strip { padding-left: 20px; padding-right: 20px; }
-  .sidebar, .workpanel { padding-left: 18px; padding-right: 18px; }
+  .config, .input, .results { margin-left: 16px; margin-right: 16px; }
   .map-grid, .two-col { grid-template-columns: 1fr; }
   .val-metrics { grid-template-columns: 1fr 1fr; }
   .stat-strip { flex-wrap: wrap; }
