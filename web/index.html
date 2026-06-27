@@ -71,8 +71,12 @@
       <div class="stat"><div class="stat-num">100%</div><div class="stat-cap">runs local, no API</div></div>
     </div>
 
-    <!-- ====================== INSTRUMENT (config) ====================== -->
-    <section class="config panel" id="instrument" aria-labelledby="cfg-eyebrow">
+    <!-- ====================== SPLIT WORKSPACE ====================== -->
+    <section class="workspace">
+      <aside class="sidebar">
+
+      <!-- instrument (config) -->
+      <section class="config panel" id="instrument" aria-labelledby="cfg-eyebrow">
       <div class="eyebrow" id="cfg-eyebrow">instrument</div>
       <div class="readouts">
         <span class="kv"><span class="k">model</span><span class="v" id="cfg-model">&mdash;</span></span>
@@ -141,10 +145,12 @@
           <div class="controls gen-controls">
             <label class="btn file">upload docs<input type="file" id="ingest-file" accept=".txt,.md,.markdown,.json,text/*" hidden></label>
             <label class="inline">mode
-              <select id="ingest-mode" class="num">
-                <option value="replace">replace</option>
-                <option value="add">add</option>
-              </select>
+              <span class="select-wrap">
+                <select id="ingest-mode" class="num select">
+                  <option value="replace">replace</option>
+                  <option value="add">add</option>
+                </select>
+              </span>
             </label>
             <button id="btn-ingest" class="btn" type="button">Ingest into demo RAG</button>
             <span id="ingest-state" class="run-state" role="status" aria-live="polite"></span>
@@ -197,91 +203,112 @@
         </details>
       </div>
 
-      <!-- Validation — static published benchmark result (no live run) -->
-      <div class="mode-panel" data-panel="validation" hidden>
-        <section class="validation" aria-label="External validation result">
-          <div class="val-head">
-            <div class="eyebrow">published result · external validation · static snapshot</div>
-            <h2 class="val-headline">Validated against RAGTruth
-              <span class="val-sub">(human-labeled hallucination dataset)</span></h2>
-            <p class="val-method">
-              dataset <strong>RAGTruth</strong> (Hugging Face:
-              <code>wandb/RAGTruth-processed</code>, train split) ·
-              scoring mode <strong>faithfulness</strong> (no gold answer, comparing on
-              grounding) · judge model <strong>gpt-oss-120b</strong>
-            </p>
-          </div>
-
-          <div class="val-metrics">
-            <div class="metric is-headline">
-              <div class="metric-label">overall agreement</div>
-              <div class="metric-value">81.7%</div>
-              <div class="metric-sub">49 / 60</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">precision</div>
-              <div class="metric-value">0.65</div>
-              <div class="metric-sub">flagged that were real</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">recall</div>
-              <div class="metric-value">0.76</div>
-              <div class="metric-sub">real that were caught</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">F1</div>
-              <div class="metric-value">0.70</div>
-              <div class="metric-sub">harmonic mean</div>
-            </div>
-          </div>
-
-          <div class="val-confusion">
-            <div class="eyebrow">confusion matrix · positive = hallucination (unfaithful)</div>
-            <table class="cm">
-              <thead>
-                <tr>
-                  <td class="cm-corner"></td>
-                  <th scope="col">human<br>FAITHFUL</th>
-                  <th scope="col">human<br>UNFAITHFUL</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">pred FAITHFUL</th>
-                  <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
-                  <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">pred UNFAITHFUL</th>
-                  <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
-                  <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="val-note">
-            <strong>ragdx is calibrated slightly stricter than RAGTruth's annotators.</strong>
-            A manual audit found most false positives were genuine unsupported claims the
-            dataset didn't flag, so effective precision is higher. For a diagnosis tool,
-            stricter-than-human is the correct bias.
-          </p>
-
-          <div class="val-repro">
-            <span class="repro-label">reproducible via</span>
-            <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b:free</code>
-          </div>
-        </section>
-      </div>
-
       <div class="controls run-controls" id="run-controls">
         <button id="btn-run" class="btn btn-primary" type="button">Run diagnosis</button>
         <span class="run-state" id="run-state" role="status" aria-live="polite"></span>
       </div>
       <div class="runbar" id="runbar" hidden></div>
-    </section>
+      </section><!-- /.input -->
 
-    <section class="results" id="results" hidden aria-live="polite"></section>
+      </aside><!-- /.sidebar -->
+
+      <!-- ====================== RIGHT PANEL (results) ====================== -->
+      <div class="workpanel">
+
+        <!-- Validation — static published benchmark result (no live run) -->
+        <div class="mode-panel" data-panel="validation" hidden>
+          <section class="validation" aria-label="External validation result">
+            <div class="val-head">
+              <div class="eyebrow">published result · external validation · static snapshot</div>
+              <h2 class="val-headline">Validated against RAGTruth
+                <span class="val-sub">(human-labeled hallucination dataset)</span></h2>
+              <p class="val-method">
+                dataset <strong>RAGTruth</strong> (Hugging Face:
+                <code>wandb/RAGTruth-processed</code>, train split) ·
+                scoring mode <strong>faithfulness</strong> (no gold answer, comparing on
+                grounding) · judge model <strong>gpt-oss-120b</strong>
+              </p>
+            </div>
+
+            <div class="val-metrics">
+              <div class="metric is-headline">
+                <div class="metric-label">overall agreement</div>
+                <div class="metric-value">81.7%</div>
+                <div class="metric-sub">49 / 60</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">precision</div>
+                <div class="metric-value">0.65</div>
+                <div class="metric-sub">flagged that were real</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">recall</div>
+                <div class="metric-value">0.76</div>
+                <div class="metric-sub">real that were caught</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">F1</div>
+                <div class="metric-value">0.70</div>
+                <div class="metric-sub">harmonic mean</div>
+              </div>
+            </div>
+
+            <div class="val-confusion">
+              <div class="eyebrow">confusion matrix · positive = hallucination (unfaithful)</div>
+              <table class="cm">
+                <thead>
+                  <tr>
+                    <td class="cm-corner"></td>
+                    <th scope="col">human<br>FAITHFUL</th>
+                    <th scope="col">human<br>UNFAITHFUL</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">pred FAITHFUL</th>
+                    <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
+                    <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">pred UNFAITHFUL</th>
+                    <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
+                    <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="val-note">
+              <strong>ragdx is calibrated slightly stricter than RAGTruth's annotators.</strong>
+              A manual audit found most false positives were genuine unsupported claims the
+              dataset didn't flag, so effective precision is higher. For a diagnosis tool,
+              stricter-than-human is the correct bias.
+            </p>
+
+            <div class="val-repro">
+              <span class="repro-label">reproducible via</span>
+              <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b:free</code>
+            </div>
+          </section>
+        </div>
+
+        <section class="results" id="results" hidden aria-live="polite"></section>
+
+        <!-- empty state: shown when no results yet and not on the Validation tab -->
+        <div class="empty-state" id="empty-state">
+          <div class="signal" data-verdict="error" aria-hidden="true">
+            <span class="sig-label" data-state="dim">query</span>
+            <div class="sig-seg" data-state="broken"></div>
+            <span class="sig-label" data-state="dim">retrieval</span>
+            <div class="sig-seg" data-state="broken"></div>
+            <span class="sig-label" data-state="dim">generation</span>
+          </div>
+          <p class="empty-hint">Pick an input on the left and <strong>Run diagnosis</strong> — the
+            verdict, the distribution bar, and the per-trace cards land here.</p>
+        </div>
+
+      </div><!-- /.workpanel -->
+    </section><!-- /.workspace -->
 
   </main>
 
