@@ -1,0 +1,18 @@
+{
+  "tag": "7b_baseline",
+  "model": "qwen2.5:7b",
+  "agreement_pct": 73.3,
+  "f1": 0.111,
+  "scored": 60,
+  "excluded": 0,
+  "confusion": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 16,
+    "tn": 43
+  },
+  "UNFAITHFUL_precision": 1.0,
+  "UNFAITHFUL_recall": 0.059,
+  "FAITHFUL_precision": 0.729,
+  "FAITHFUL_recall": 1.0
+}
