@@ -298,12 +298,7 @@ function setMode(mode) {
   document.querySelectorAll(".mode-panel").forEach((p) => {
     p.hidden = p.dataset.panel !== mode;
   });
-  // Validation is a static published report — there is nothing to run, so hide
-  // the run controls and any prior results while it's shown.
-  const isValidation = mode === "validation";
-  $("run-controls").hidden = isValidation;
   $("runbar").hidden = true;
-  if (isValidation) $("results").hidden = true;
   const out = $("run-state");
   out.className = "run-state";
   out.textContent = "";
@@ -369,8 +364,6 @@ async function withRun(message, task) {
 }
 
 async function run() {
-  if (activeMode === "validation") return; // static published report — no actions
-
   if (activeMode === "sample") {
     return withRun("diagnosing sample traces…", async () => {
       const traces = JSON.parse(await (await fetch("/sample")).text());
@@ -643,13 +636,28 @@ function applyTheme(t) {
 }
 $("theme-toggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
 
-// --- hero CTAs + nav: scroll to the instrument / jump to the benchmark tab --
-function scrollToInstrument() {
-  document.getElementById("instrument").scrollIntoView({ behavior: "smooth", block: "start" });
+// --- top-level views: the diagnose tool vs. the standalone benchmark page ----
+// The benchmark result lives on its own full page (not an input tab); the nav
+// and hero CTAs swap which view is shown. The masthead stays in both.
+function showView(view) {
+  const isBench = view === "benchmark";
+  $("diagnose-view").hidden = isBench;
+  $("benchmark-page").hidden = !isBench;
+  document.querySelectorAll(".nav-link[data-nav]").forEach((a) =>
+    a.classList.toggle("is-active", a.dataset.nav === view)
+  );
+}
+function showDiagnose() {
+  showView("diagnose");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 function showBenchmark() {
-  setMode("validation");
-  scrollToInstrument();
+  showView("benchmark");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function scrollToInstrument() {
+  showView("diagnose");
+  document.getElementById("instrument").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("cta-run").addEventListener("click", scrollToInstrument);
 $("cta-benchmark").addEventListener("click", showBenchmark);
@@ -657,7 +665,7 @@ document.querySelectorAll("[data-nav]").forEach((a) =>
   a.addEventListener("click", (e) => {
     e.preventDefault();
     if (a.dataset.nav === "benchmark") showBenchmark();
-    else scrollToInstrument();
+    else showDiagnose();
   })
 );
 
