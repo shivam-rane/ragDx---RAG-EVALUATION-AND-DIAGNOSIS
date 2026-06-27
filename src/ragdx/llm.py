@@ -22,6 +22,11 @@ _MAX_RETRIES = 2
 _BASE_DELAY = 0.5
 _MAX_TOKENS = 1024
 
+# temperature=0 (greedy) plus a fixed seed make repeated judge calls on the same
+# trace as reproducible as the endpoint allows, so two diagnosis runs over the
+# same questions don't drift on sampling noise.
+_SEED = 0
+
 
 class LLMError(RuntimeError):
     """A readable failure (auth, connection, or misconfiguration) from `chat`."""
@@ -91,6 +96,7 @@ def _chat_openai(
                 messages=[{"role": "user", "content": prompt}],
                 max_tokens=max_tokens or _MAX_TOKENS,
                 temperature=0,
+                seed=_SEED,
             )
             return resp.choices[0].message.content or ""
         except transient as exc:

@@ -72,22 +72,45 @@ def build_prompt(trace: Trace) -> str:
     )
 
 
-def apply_abstention_guard(judgment: Judgment, generated_answer: str) -> Judgment:
-    """Force faithful/correct false when the answer is an abstention.
+def apply_abstention_guard(
+    judgment: Judgment, generated_answer: str, expected_answer: str
+) -> Judgment:
+    """Re-localize an abstention so a non-answer lands on the right verdict.
 
-    An "I don't know" asserts no claims, so the judge often marks it *vacuously*
-    faithful and correct ("every claim is supported" is true when there are no
-    claims). That would let a non-answer slip into ``retrieval_noise`` or even
-    ``healthy``. A non-answer cannot be grounded or right, so we pin both false.
-    With ``compute_verdict`` checking ``reachable`` first, this localizes an
-    abstention to ``retrieval_miss`` when the info was absent, and
-    ``generation_failure`` when it was present but the model declined to use it.
+    An "I don't know" / "not in the documents" asserts no claims, so the judge
+    often marks it *vacuously* faithful and correct ("every claim is supported"
+    holds when there are no claims) — which would let a non-answer slip into
+    ``retrieval_noise`` or ``healthy``. We override that deterministically:
+
+    * Expected answer is ALSO an abstention — the question is unanswerable and
+      the RAG rightly declined: ``healthy``. Declining an unanswerable question
+      is correct behaviour, not a fault, so we pin the healthy signals.
+    * Otherwise the RAG owed a real answer but declined. An abstention invents
+      nothing, so it is NOT a ``generation_failure`` (which means contradicting
+      or inventing facts). We leave faithful/correct true and set
+      ``complete=false``, so ``compute_verdict`` localizes it to
+      ``retrieval_miss`` when the evidence was absent (``reachable`` is checked
+      first) and ``incomplete`` when it was present but unused. An abstention
+      therefore never lands on ``generation_failure``.
+
     Mutates and returns ``judgment``.
     """
-    if is_abstention(generated_answer):
-        judgment.faithful = False
-        judgment.correct = False
-        judgment.faithful_chunk = None  # grounded in no chunk
+    if not is_abstention(generated_answer):
+        return judgment
+    if is_abstention(expected_answer):
+        # Correct refusal of an unanswerable question -> healthy. The chunks do
+        # support the (negative) expected answer, so reachable is true here.
+        judgment.reachable = True
+        judgment.faithful = True
+        judgment.correct = True
+        judgment.complete = True
+        return judgment
+    # Declined a question that had a real answer: route via retrieval_miss /
+    # incomplete, never generation_failure. A non-answer cites no chunk.
+    judgment.faithful = True
+    judgment.correct = True
+    judgment.complete = False
+    judgment.faithful_chunk = None
     return judgment
 
 
@@ -96,4 +119,6 @@ def diagnose(trace: Trace) -> Judgment:
     raw = chat(build_prompt(trace))
     data = extract_json(raw)
     judgment = Judgment.model_validate(data)
-    return apply_abstention_guard(judgment, trace.generated_answer)
+    return apply_abstention_guard(
+        judgment, trace.generated_answer, trace.expected_answer
+    )

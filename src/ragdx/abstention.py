@@ -10,12 +10,26 @@ from __future__ import annotations
 # (lower-cased, underscores -> spaces) string, so they catch both free-text
 # refusals ("I don't know") and label tokens ("no_answer", "idk").
 ABSTAIN_TOKENS: tuple[str, ...] = (
+    # explicit refusal / dataset label tokens
     "abstain",
     "refus",
     "unanswerable",
-    "i don't know",
     "no answer",
     "idk",
+    # free-text "I can't answer" variants
+    "i don't know",
+    "i do not know",
+    "cannot answer",
+    "can't answer",
+    "cannot be answered",
+    "unable to answer",
+    # the answer points at the source's silence instead of asserting a fact.
+    # Anchored on the corpus ("provided"/"context") so a real answer that merely
+    # contains "not ..." (e.g. "dental is not covered by the plan") is NOT caught.
+    "not covered by the provided",
+    "not in the provided",
+    "not in the context",
+    "no relevant information",
 )
 
 

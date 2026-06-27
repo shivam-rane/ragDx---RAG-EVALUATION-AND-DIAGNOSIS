@@ -108,6 +108,7 @@ def _generate(question: str, chunks: list[dict]) -> str:
             model=model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
+            seed=0,  # temperature 0 + fixed seed => reproducible answers across runs
             max_tokens=400,
         )
     except Exception as exc:  # noqa: BLE001 - surface model errors to the caller

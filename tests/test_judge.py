@@ -84,38 +84,61 @@ def _vacuous_reply(reachable: bool) -> str:
 
 
 def test_abstention_with_info_absent_is_retrieval_miss(monkeypatch):
-    # Info in no chunk + abstention: the guard pins faithful/correct false, and
-    # reachable=false (checked first) localizes it to a retrieval miss.
+    # Info in no chunk + the RAG abstained: reachable=false (checked first)
+    # localizes it to a retrieval miss. An abstention invents nothing, so it is
+    # never a generation_failure.
     monkeypatch.setattr(judge, "chat", lambda prompt: _vacuous_reply(reachable=False))
 
     j = judge.diagnose(abstention_trace(reachable_question=False))
-    assert j.faithful is False  # guard overrode the vacuous "true"
-    assert j.correct is False
-    assert compute_verdict(j) is Verdict.RETRIEVAL_MISS
+    verdict = compute_verdict(j)
+    assert verdict is Verdict.RETRIEVAL_MISS
+    assert verdict is not Verdict.GENERATION_FAILURE
 
 
-def test_abstention_with_info_present_is_generation_failure(monkeypatch):
-    # Info IS in a chunk but the model abstained: reachable=true, so forcing
-    # faithful=false localizes it to a generation failure (model declined to use
-    # available evidence) — never retrieval_noise or healthy.
+def test_abstention_with_info_present_is_incomplete(monkeypatch):
+    # Info IS in a chunk but the RAG abstained: it owed an answer and gave none.
+    # That is the abstention path (incomplete) — NOT generation_failure, which
+    # means contradicting or inventing facts. An abstention does neither.
     monkeypatch.setattr(judge, "chat", lambda prompt: _vacuous_reply(reachable=True))
 
     j = judge.diagnose(abstention_trace(reachable_question=True))
-    assert j.faithful is False
-    assert compute_verdict(j) is Verdict.GENERATION_FAILURE
+    verdict = compute_verdict(j)
+    assert verdict is Verdict.INCOMPLETE
+    assert verdict is not Verdict.GENERATION_FAILURE
 
 
-def test_is_abstention_handles_apostrophe_variants():
-    assert is_abstention("I don't know.")           # straight apostrophe
-    assert is_abstention("I don’t know.")       # curly apostrophe (U+2019)
+def test_correct_not_covered_answer_is_healthy(monkeypatch):
+    # The question is unanswerable and the EXPECTED answer is itself an
+    # abstention ("not covered"). The RAG correctly declined, so this is healthy
+    # — not a failure of any stage — even though the judge saw reachable=false.
+    monkeypatch.setattr(judge, "chat", lambda prompt: _vacuous_reply(reachable=False))
+    trace = Trace(
+        question="What is the CEO's annual salary?",
+        expected_answer="Not covered by the provided documents.",
+        chunks=["Full-time employees accrue 20 vacation days per year."],
+        generated_answer="That is not covered by the provided documents.",
+    )
+    assert compute_verdict(judge.diagnose(trace)) is Verdict.HEALTHY
+
+
+def test_is_abstention_matches_phrasings_without_false_positives():
+    # free-text refusals, apostrophe variants, and source-decline phrasings
+    assert is_abstention("I don't know.")            # straight apostrophe
+    assert is_abstention("I don’t know.")            # curly apostrophe (U+2019)
     assert is_abstention("IDK")
+    assert is_abstention("Not covered by the provided documents.")
+    assert is_abstention("I cannot answer this from the context.")
+    assert is_abstention("That information is not in the provided documents.")
+    # real answers that merely contain "not"/"covered" are NOT abstentions
+    assert not is_abstention("Dental is not covered by the basic plan.")
     assert not is_abstention("The vacation policy grants 20 days per year.")
 
 
-def test_abstention_curly_apostrophe_never_incomplete(monkeypatch):
-    # A strong model emits a typographic apostrophe. Without apostrophe-folding the
-    # guard would miss it and the vacuous complete=false would read as INCOMPLETE.
-    # The guard must fire so an abstention can NEVER land on incomplete.
+def test_abstention_curly_apostrophe_is_detected_and_routed(monkeypatch):
+    # A strong model emits a typographic apostrophe in "I don't know". Without
+    # apostrophe-folding the guard would miss it and the vacuous complete=false
+    # would read as a verdict on a non-answer. With folding the guard fires; with
+    # the info present it routes to incomplete — never generation_failure.
     reply = (
         '{"reachable": true, "faithful": true, "correct": true, '
         '"complete": false, "rationale": "no claims asserted"}'
@@ -127,8 +150,6 @@ def test_abstention_curly_apostrophe_never_incomplete(monkeypatch):
         chunks=["Minimum latency is 5.0 ms."],
         generated_answer="I don’t know.",  # curly apostrophe
     )
-    j = judge.diagnose(trace)
-    assert j.faithful is False and j.correct is False
-    verdict = compute_verdict(j)
-    assert verdict is not Verdict.INCOMPLETE
-    assert verdict is Verdict.GENERATION_FAILURE  # reachable=true -> generation side
+    verdict = compute_verdict(judge.diagnose(trace))
+    assert verdict is Verdict.INCOMPLETE
+    assert verdict is not Verdict.GENERATION_FAILURE
