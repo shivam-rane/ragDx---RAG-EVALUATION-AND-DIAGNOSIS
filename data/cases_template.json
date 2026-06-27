@@ -1,0 +1,22 @@
+[
+  {
+    "question": "How many paid vacation days do full-time employees get per year?",
+    "expected_answer": "20 days.",
+    "note": "Answerable from your KB. Keep expected_answer TIGHT and specific — phrase it the way your source states it."
+  },
+  {
+    "question": "How many days per week can employees work remotely?",
+    "expected_answer": "Up to 3 days per week.",
+    "note": "Answerable. A precise expected_answer makes the correctness/faithfulness judgment sharp."
+  },
+  {
+    "question": "What is the company's 401(k) match?",
+    "expected_answer": "Up to 4% of salary.",
+    "note": "Answerable."
+  },
+  {
+    "question": "What is the CEO's annual salary?",
+    "expected_answer": "Not stated in the handbook.",
+    "note": "Deliberately NOT in your knowledge base — this is how you exercise retrieval_miss. Include a few of these."
+  }
+]

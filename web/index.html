@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG·DX — fault localization for RAG</title>
+  <link rel="stylesheet" href="/web/styles.css?v=2">
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="masthead">
+      <div class="wordmark">RAG·DX</div>
+      <div class="tagline">retrieval-vs-generation fault localization for RAG</div>
+    </header>
+
+    <section class="config panel" aria-labelledby="cfg-eyebrow">
+      <div class="eyebrow" id="cfg-eyebrow">instrument</div>
+      <div class="readouts">
+        <span class="kv"><span class="k">model</span><span class="v" id="cfg-model">—</span></span>
+        <span class="kv"><span class="k">base_url</span><span class="v" id="cfg-base">—</span></span>
+        <span class="kv"><span class="k">api_style</span><span class="v" id="cfg-style">—</span></span>
+        <span class="kv"><span class="k">api_key</span><span class="v" id="cfg-key">—</span></span>
+      </div>
+      <div class="check">
+        <button id="btn-check" class="btn" type="button">check connection</button>
+        <span class="check-state" id="check-state" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="input" aria-labelledby="in-eyebrow">
+      <div class="eyebrow" id="in-eyebrow">input</div>
+
+      <div class="modes" role="tablist" aria-label="Input mode">
+        <button class="mode" data-mode="sample" role="tab" aria-selected="true" type="button">Sample</button>
+        <button class="mode" data-mode="traces" role="tab" aria-selected="false" type="button">Traces</button>
+        <button class="mode" data-mode="live" role="tab" aria-selected="false" type="button">Live endpoint</button>
+        <button class="mode" data-mode="validation" role="tab" aria-selected="false" type="button">Validation</button>
+      </div>
+
+      <!-- Sample -->
+      <div class="mode-panel" data-panel="sample">
+        <p class="mode-help">Diagnose the built-in sample traces — four HR-policy examples spanning
+          the verdicts. Nothing to paste; just run.</p>
+      </div>
+
+      <!-- Traces -->
+      <div class="mode-panel" data-panel="traces" hidden>
+        <textarea id="traces" class="traces" spellcheck="false" aria-label="Traces JSON"
+          placeholder='[ { "question": "…", "expected_answer": "…", "retrieved_chunks": [ { "text": "…", "score": 0.0 } ], "generated_answer": "…" } ]'></textarea>
+        <div class="controls">
+          <button id="btn-load-sample" class="btn" type="button">load sample into editor</button>
+          <label class="btn file">
+            upload file
+            <input type="file" id="file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <!-- Live endpoint -->
+      <div class="mode-panel" data-panel="live" hidden>
+        <label class="field">
+          <span class="field-label">RAG endpoint URL</span>
+          <input id="live-url" class="field-input" type="text" spellcheck="false"
+            placeholder="http://127.0.0.1:8100/ask" value="http://127.0.0.1:8100/ask">
+        </label>
+        <p class="mode-help">ragdx's <strong>server</strong> POSTs <code>{"question": …}</code> to this
+          URL for each case (so there's no browser CORS). Your endpoint must return the
+          <strong>retrieved chunks</strong>, not just an answer — the diagnosis needs them to tell a
+          retrieval failure from a generation failure.</p>
+
+        <details class="gen-block">
+          <summary><span class="caret">▸</span><span class="eyebrow">ingest documents into the demo RAG</span></summary>
+          <p class="mode-help">Load documents into the <strong>demo RAG endpoint</strong> (the system
+            being tested) so it can answer questions about them. This POSTs to the endpoint's
+            <code>/ingest</code> and rebuilds its retrieval index. <strong>This is different from
+            the box below</strong> — that one feeds the question <em>generator</em>; this one changes
+            what the system under test actually retrieves over. Typical flow: ingest here →
+            <strong>Use endpoint's documents</strong> → Generate test set → Run diagnosis.</p>
+          <textarea id="ingest-docs" class="traces" spellcheck="false"
+            placeholder="Paste or upload the documents the demo RAG should answer questions about…"></textarea>
+          <div class="controls gen-controls">
+            <label class="btn file">upload docs<input type="file" id="ingest-file" accept=".txt,.md,.markdown,.json,text/*" hidden></label>
+            <label class="inline">mode
+              <select id="ingest-mode" class="num">
+                <option value="replace">replace</option>
+                <option value="add">add</option>
+              </select>
+            </label>
+            <button id="btn-ingest" class="btn" type="button">Ingest into demo RAG</button>
+            <span id="ingest-state" class="run-state" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+
+        <details class="gen-block">
+          <summary><span class="caret">▸</span><span class="eyebrow">auto-generate test set from documents</span></summary>
+          <p class="mode-help">The documents below MUST be the same corpus your endpoint retrieves
+            over — otherwise every question becomes a false <code>retrieval_miss</code>. Pull them
+            straight from the endpoint, or paste/upload them. An LLM then drafts
+            <code>{question, expected_answer}</code> pairs — including deliberately
+            <strong>unanswerable</strong> ones to probe retrieval — into the editable box below.</p>
+          <p class="gen-warning">⚠ Test set is AI-generated — <strong>review before trusting the
+            verdicts.</strong> The expected answers are model-written, so this is a fast draft +
+            human review, not fully trustworthy unattended. ragdx still needs your endpoint to
+            return retrieved chunks, and the answer key is only as good as the generating model.</p>
+          <div class="controls gen-controls">
+            <button id="btn-pull-corpus" class="btn" type="button">Use endpoint's documents</button>
+            <label class="btn file">upload docs<input type="file" id="gen-file" accept=".txt,.md,.markdown,.json,text/*" hidden></label>
+            <span id="pull-state" class="run-state" role="status" aria-live="polite"></span>
+          </div>
+          <textarea id="gen-docs" class="traces" spellcheck="false"
+            placeholder="The documents your endpoint retrieves over (pull from endpoint, upload, or paste)…"></textarea>
+          <p id="corpus-warning" class="corpus-warning" role="alert" hidden></p>
+          <div class="controls gen-controls">
+            <label class="inline">answerable <input id="gen-n" class="num" type="number" min="1" value="10"></label>
+            <label class="inline">unanswerable <input id="gen-u" class="num" type="number" min="0" value="2"></label>
+            <button id="btn-gen" class="btn" type="button">Generate test set</button>
+            <span id="gen-state" class="run-state" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+
+        <label class="field">
+          <span class="field-label">test cases — array of {question, expected_answer}</span>
+          <textarea id="live-cases" class="traces" spellcheck="false"
+            placeholder='[ { "question": "…", "expected_answer": "…" } ]'></textarea>
+        </label>
+        <div class="controls">
+          <button id="btn-live-example" class="btn" type="button">load example cases</button>
+        </div>
+        <details class="field-map">
+          <summary><span class="caret">▸</span><span class="eyebrow">field mapping (advanced)</span></summary>
+          <div class="map-grid">
+            <label class="field"><span class="field-label">chunks key</span><input id="map-chunks" class="field-input" value="chunks"></label>
+            <label class="field"><span class="field-label">chunk text key</span><input id="map-text" class="field-input" value="text"></label>
+            <label class="field"><span class="field-label">score key</span><input id="map-score" class="field-input" value="score"></label>
+            <label class="field"><span class="field-label">answer key</span><input id="map-answer" class="field-input" value="answer"></label>
+          </div>
+        </details>
+      </div>
+
+      <!-- Validation — static published benchmark result (no live run) -->
+      <div class="mode-panel" data-panel="validation" hidden>
+        <section class="validation" aria-label="External validation result">
+          <div class="val-head">
+            <div class="eyebrow">published result · external validation · static snapshot</div>
+            <h2 class="val-headline">Validated against RAGTruth
+              <span class="val-sub">(human-labeled hallucination dataset)</span></h2>
+            <p class="val-method">
+              dataset <strong>RAGTruth</strong> (Hugging Face:
+              <code>wandb/RAGTruth-processed</code>, train split) ·
+              scoring mode <strong>faithfulness</strong> (no gold answer, comparing on
+              grounding) · judge model <strong>gpt-oss-120b</strong>
+            </p>
+          </div>
+
+          <div class="val-metrics">
+            <div class="metric is-headline">
+              <div class="metric-label">overall agreement</div>
+              <div class="metric-value">81.7%</div>
+              <div class="metric-sub">49 / 60</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">precision</div>
+              <div class="metric-value">0.65</div>
+              <div class="metric-sub">flagged that were real</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">recall</div>
+              <div class="metric-value">0.76</div>
+              <div class="metric-sub">real that were caught</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">F1</div>
+              <div class="metric-value">0.70</div>
+              <div class="metric-sub">harmonic mean</div>
+            </div>
+          </div>
+
+          <div class="val-confusion">
+            <div class="eyebrow">confusion matrix · positive = hallucination (unfaithful)</div>
+            <table class="cm">
+              <thead>
+                <tr>
+                  <td class="cm-corner"></td>
+                  <th scope="col">human<br>FAITHFUL</th>
+                  <th scope="col">human<br>UNFAITHFUL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">pred FAITHFUL</th>
+                  <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
+                  <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">pred UNFAITHFUL</th>
+                  <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
+                  <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="val-note">
+            <strong>ragdx is calibrated slightly stricter than RAGTruth's annotators.</strong>
+            A manual audit found most false positives were genuine unsupported claims the
+            dataset didn't flag, so effective precision is higher. For a diagnosis tool,
+            stricter-than-human is the correct bias.
+          </p>
+
+          <div class="val-repro">
+            <span class="repro-label">reproducible via</span>
+            <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b:free</code>
+          </div>
+        </section>
+      </div>
+
+      <div class="controls run-controls" id="run-controls">
+        <button id="btn-run" class="btn btn-primary" type="button">Run diagnosis</button>
+        <span class="run-state" id="run-state" role="status" aria-live="polite"></span>
+      </div>
+      <div class="runbar" id="runbar" hidden></div>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite"></section>
+
+  </main>
+
+  <script src="/web/app.js?v=2"></script>
+</body>
+</html>

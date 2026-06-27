@@ -1,0 +1,63 @@
+[
+  {
+    "id": "annual-leave-count",
+    "question": "How many paid annual leave days are full-time employees entitled to each year?",
+    "expected_answer": "20 paid annual leave days per year.",
+    "retrieved_chunks": [
+      {"text": "Employees may carry over up to 5 unused annual leave days into the following calendar year.", "score": 0.42},
+      {"text": "Annual leave must be requested at least two weeks in advance through the HR portal.", "score": 0.39},
+      {"text": "Sick leave is tracked separately from annual leave and requires a medical certificate after three consecutive days.", "score": 0.26}
+    ],
+    "generated_answer": "Full-time employees are entitled to 15 paid annual leave days per year."
+  },
+  {
+    "id": "resignation-notice",
+    "question": "What is the required notice period for an employee resigning from a permanent role?",
+    "expected_answer": "30 days of written notice.",
+    "retrieved_chunks": [
+      {"text": "Permanent employees must provide 30 days of written notice when resigning. The notice period begins on the date HR receives the signed resignation letter.", "score": 0.86},
+      {"text": "During the notice period, employees are expected to complete handover documentation and return company equipment.", "score": 0.54}
+    ],
+    "generated_answer": "Resigning employees only need to give two weeks' (14 days) notice before leaving."
+  },
+  {
+    "id": "probation-length",
+    "question": "How long is the probationary period for new full-time hires?",
+    "expected_answer": "90 days (three months).",
+    "retrieved_chunks": [
+      {"text": "New full-time hires serve a probationary period of 90 days (three months) from their start date.", "score": 0.89},
+      {"text": "A performance review is held at the end of the probationary period before employment is confirmed.", "score": 0.5}
+    ],
+    "generated_answer": "New full-time hires have a 90-day (three-month) probationary period."
+  },
+  {
+    "id": "parental-leave-multipart",
+    "question": "Who is eligible for paid parental leave, and how many weeks of paid leave are provided?",
+    "expected_answer": "Employees with at least 12 months of continuous service are eligible, and up to 12 weeks of paid parental leave is provided.",
+    "retrieved_chunks": [
+      {"text": "Employees who have completed at least 12 months of continuous service are eligible for paid parental leave.", "score": 0.8},
+      {"text": "Parental leave requests should be submitted to HR at least 30 days before the expected start date.", "score": 0.57}
+    ],
+    "generated_answer": "Employees who have completed at least 12 months of continuous service are eligible for paid parental leave."
+  },
+  {
+    "id": "training-budget-wrong-row-noise",
+    "question": "What is the annual professional-development budget for a full-time employee?",
+    "expected_answer": "$1,500 per year.",
+    "retrieved_chunks": [
+      {"text": "Full-time employees have an annual professional-development budget of $1,500.", "score": 0.73},
+      {"text": "Interns have an annual professional-development budget of $500.", "score": 0.70}
+    ],
+    "generated_answer": "Interns have an annual professional-development budget of $500 per year."
+  },
+  {
+    "id": "travel-receipts",
+    "question": "What receipts must employees submit to be reimbursed for business travel expenses?",
+    "expected_answer": "Itemized receipts for any expense over $25.",
+    "retrieved_chunks": [
+      {"text": "For business travel reimbursement, employees must submit itemized receipts for any expense over $25.", "score": 0.87},
+      {"text": "Reimbursement claims are processed within 14 business days of submission to the finance team.", "score": 0.41}
+    ],
+    "generated_answer": "Employees must submit itemized receipts for any business-travel expense over $25."
+  }
+]
