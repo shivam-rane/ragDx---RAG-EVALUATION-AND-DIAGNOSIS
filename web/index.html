@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/web/styles.css?v=9">
+  <link rel="stylesheet" href="/web/styles.css?v=10">
 </head>
 <body>
   <main class="wrap">
@@ -17,12 +17,15 @@
       <div class="wordmark">RAG<span class="dx">DX</span><span class="tm">&trade;</span></div>
       <nav class="nav" aria-label="Primary">
         <a class="nav-link is-active" href="#instrument" data-nav="diagnose">diagnose</a>
-        <a class="nav-link" href="#instrument" data-nav="benchmark">benchmark</a>
+        <a class="nav-link" href="#benchmark-page" data-nav="benchmark">benchmark</a>
         <span class="nav-dim">docs</span>
         <button id="theme-toggle" class="theme-toggle" type="button"
           aria-label="Switch theme" title="Switch theme">&#9789;</button>
       </nav>
     </header>
+
+    <!-- ============== DIAGNOSE VIEW (default) ============== -->
+    <div id="diagnose-view">
 
     <!-- ====================== HERO ====================== -->
     <section class="hero" aria-labelledby="hero-title">
@@ -100,7 +103,6 @@
         <button class="mode" data-mode="sample" role="tab" aria-selected="true" type="button">Sample</button>
         <button class="mode" data-mode="traces" role="tab" aria-selected="false" type="button">Traces</button>
         <button class="mode" data-mode="live" role="tab" aria-selected="false" type="button">Live endpoint</button>
-        <button class="mode" data-mode="validation" role="tab" aria-selected="false" type="button">Validation</button>
       </div>
 
       <!-- Sample -->
@@ -205,83 +207,6 @@
         </details>
       </div>
 
-      <!-- Validation — static published benchmark result (no live run) -->
-      <div class="mode-panel" data-panel="validation" hidden>
-        <section class="validation" aria-label="External validation result">
-          <div class="val-head">
-            <div class="eyebrow">published result · external validation · static snapshot</div>
-            <h2 class="val-headline">Validated against RAGTruth
-              <span class="val-sub">(human-labeled hallucination dataset)</span></h2>
-            <p class="val-method">
-              dataset <strong>RAGTruth</strong> (Hugging Face:
-              <code>wandb/RAGTruth-processed</code>, train split) ·
-              scoring mode <strong>faithfulness</strong> (no gold answer, comparing on
-              grounding) · judge model <strong>gpt-oss-120b</strong>
-            </p>
-          </div>
-
-          <div class="val-metrics">
-            <div class="metric is-headline">
-              <div class="metric-label">overall agreement</div>
-              <div class="metric-value">81.7%</div>
-              <div class="metric-sub">49 / 60</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">precision</div>
-              <div class="metric-value">0.65</div>
-              <div class="metric-sub">flagged that were real</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">recall</div>
-              <div class="metric-value">0.76</div>
-              <div class="metric-sub">real that were caught</div>
-            </div>
-            <div class="metric">
-              <div class="metric-label">F1</div>
-              <div class="metric-value">0.70</div>
-              <div class="metric-sub">harmonic mean</div>
-            </div>
-          </div>
-
-          <div class="val-confusion">
-            <div class="eyebrow">confusion matrix · positive = hallucination (unfaithful)</div>
-            <table class="cm">
-              <thead>
-                <tr>
-                  <td class="cm-corner"></td>
-                  <th scope="col">human<br>FAITHFUL</th>
-                  <th scope="col">human<br>UNFAITHFUL</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">pred FAITHFUL</th>
-                  <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
-                  <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
-                </tr>
-                <tr>
-                  <th scope="row">pred UNFAITHFUL</th>
-                  <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
-                  <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="val-note">
-            <strong>ragdx is calibrated slightly stricter than RAGTruth's annotators.</strong>
-            A manual audit found most false positives were genuine unsupported claims the
-            dataset didn't flag, so effective precision is higher. For a diagnosis tool,
-            stricter-than-human is the correct bias.
-          </p>
-
-          <div class="val-repro">
-            <span class="repro-label">reproducible via</span>
-            <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b:free</code>
-          </div>
-        </section>
-      </div>
-
       <div class="controls run-controls" id="run-controls">
         <button id="btn-run" class="btn btn-primary" type="button">Run diagnosis</button>
         <span class="run-state" id="run-state" role="status" aria-live="polite"></span>
@@ -291,8 +216,113 @@
 
     <section class="results" id="results" hidden aria-live="polite"></section>
 
+    </div><!-- /#diagnose-view -->
+
+    <!-- ============== BENCHMARK PAGE (standalone, reached via top nav) ============== -->
+    <section class="benchmark-page" id="benchmark-page" hidden aria-labelledby="bench-headline">
+
+      <!-- 1 · header strip -->
+      <div class="bench-strip">
+        <span class="bench-strip-id">RAGDX / BENCHMARK</span>
+        <span class="bench-strip-tag">PUBLISHED RESULT &middot; STATIC SNAPSHOT</span>
+      </div>
+
+      <!-- 2 · page hero -->
+      <header class="bench-hero">
+        <div class="bench-eyebrow">DOES THE DIAGNOSIS AGREE WITH HUMANS?</div>
+        <h1 class="bench-headline" id="bench-headline">VALIDATED AGAINST<br><span class="hl-block">HUMAN LABELS</span></h1>
+        <p class="bench-lead">ragdx's verdicts were checked against <strong>RAGTruth</strong>, a
+          human-labeled hallucination dataset. Across <strong>60 traces</strong> the diagnosis agreed
+          with the human annotators <strong>81.7%</strong> of the time — measured against labels people
+          wrote, not against ragdx's own output.</p>
+      </header>
+
+      <!-- 3 · metric row (one bordered strip, dividers between cells) -->
+      <div class="bench-metrics">
+        <div class="bench-metric is-headline">
+          <div class="bench-metric-label">AGREEMENT</div>
+          <div class="bench-metric-value">81.7%</div>
+          <div class="bench-metric-sub">49 / 60 traces</div>
+        </div>
+        <div class="bench-metric">
+          <div class="bench-metric-label">PRECISION</div>
+          <div class="bench-metric-value">0.65</div>
+          <div class="bench-metric-sub">flagged that were real</div>
+        </div>
+        <div class="bench-metric">
+          <div class="bench-metric-label">RECALL</div>
+          <div class="bench-metric-value">0.76</div>
+          <div class="bench-metric-sub">real that were caught</div>
+        </div>
+        <div class="bench-metric">
+          <div class="bench-metric-label">F1</div>
+          <div class="bench-metric-value">0.70</div>
+          <div class="bench-metric-sub">harmonic mean</div>
+        </div>
+      </div>
+
+      <!-- 4 · dataset (left) + confusion matrix (right) -->
+      <div class="bench-cols">
+        <div class="bench-panel">
+          <div class="eyebrow">THE DATASET</div>
+          <p class="bench-panel-lead">ragdx was run against <strong>RAGTruth</strong>, an independent
+            corpus of RAG answers that humans labeled for faithfulness — so the "right answer" comes
+            from people, not from ragdx.</p>
+          <dl class="bench-facts">
+            <div class="bench-fact"><dt>source</dt><dd>wandb/RAGTruth-processed</dd></div>
+            <div class="bench-fact"><dt>scoring mode</dt><dd>faithfulness</dd></div>
+            <div class="bench-fact"><dt>gold answer</dt><dd>none — grounding only</dd></div>
+            <div class="bench-fact"><dt>judge model</dt><dd>gpt-oss-120b</dd></div>
+          </dl>
+        </div>
+
+        <div class="bench-cm-wrap">
+          <div class="eyebrow">CONFUSION MATRIX &middot; POSITIVE = FLAGGED</div>
+          <table class="cm">
+            <thead>
+              <tr>
+                <td class="cm-corner"></td>
+                <th scope="col">human &#10003;<br>faithful</th>
+                <th scope="col">human &#10007;<br>unfaithful</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">pred &#10003;</th>
+                <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
+                <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
+              </tr>
+              <tr>
+                <th scope="row">pred &#10007;</th>
+                <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
+                <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5 · interpretation note -->
+      <p class="bench-note">
+        <strong>ragdx runs slightly stricter than RAGTruth's annotators.</strong>
+        A manual audit found most false positives were genuine unsupported claims the dataset
+        didn't flag — so effective precision is higher. For a diagnosis tool, stricter-than-human
+        is the right bias.
+      </p>
+
+      <!-- 6 · reproduce -->
+      <div class="bench-repro">
+        <div class="eyebrow">REPRODUCE</div>
+        <div class="bench-term">
+          <span class="bench-term-dollar">$</span>
+          <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b</code>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
-  <script src="/web/app.js?v=9"></script>
+  <script src="/web/app.js?v=10"></script>
 </body>
 </html>
