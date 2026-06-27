@@ -1,26 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAG·DX — fault localization for RAG</title>
-  <link rel="stylesheet" href="/web/styles.css?v=2">
+  <title>RAGDX — where did it break?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/web/styles.css?v=3">
 </head>
 <body>
   <main class="wrap">
 
+    <!-- ====================== HEADER ====================== -->
     <header class="masthead">
-      <div class="wordmark">RAG·DX</div>
-      <div class="tagline">retrieval-vs-generation fault localization for RAG</div>
+      <div class="wordmark">RAG<span class="dx">DX</span><span class="tm">&trade;</span></div>
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link is-active" href="#instrument" data-nav="diagnose">diagnose</a>
+        <a class="nav-link" href="#instrument" data-nav="benchmark">benchmark</a>
+        <span class="nav-dim">docs</span>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch theme" title="Switch theme">&#9789;</button>
+      </nav>
     </header>
 
-    <section class="config panel" aria-labelledby="cfg-eyebrow">
+    <!-- ====================== HERO ====================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="pill">STOP GUESSING WHICH HALF IS BROKEN</div>
+      <h1 class="hero-title" id="hero-title">WHERE<br>DID IT<br><span class="break">BREAK?</span></h1>
+
+      <!-- SIGNATURE signal-trace (big) -->
+      <div class="signal is-hero" data-verdict="retrieval_miss" role="img"
+        aria-label="Signal trace: the query reaches retrieval, then the line breaks — generation is never reached.">
+        <span class="sig-label" data-state="ok">query</span>
+        <div class="sig-seg" data-state="flow"></div>
+        <div class="sig-node"><div class="sig-node-dot"></div></div>
+        <span class="sig-label" data-state="fault">retrieval &#10007;</span>
+        <div class="sig-seg" data-state="broken"></div>
+        <span class="sig-label" data-state="dim">generation</span>
+      </div>
+
+      <p class="hero-pitch">RAG answers fail for two reasons: the retriever missed, or the model
+        fumbled. Every other tool hands you a score and a shrug.
+        <span class="hl">ragdx tells you which.</span></p>
+
+      <!-- two-fault grid -->
+      <div class="fault-grid">
+        <div class="fault-cell">
+          <div class="fault-tag" data-stage="retrieval">FAULT A</div>
+          <div class="fault-name">RETRIEVAL</div>
+          <div class="fault-desc">the chunk was never found</div>
+        </div>
+        <div class="fault-cell">
+          <div class="fault-tag" data-stage="generation">FAULT B</div>
+          <div class="fault-name">GENERATION</div>
+          <div class="fault-desc">the model ignored the chunk</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="cta cta-primary" id="cta-run" type="button">Run a diagnosis &rarr;</button>
+        <button class="cta cta-ghost" id="cta-benchmark" type="button">See the benchmark</button>
+      </div>
+    </section>
+
+    <!-- stat strip -->
+    <div class="stat-strip">
+      <div class="stat"><div class="stat-num">0.70</div><div class="stat-cap">F1 vs human labels</div></div>
+      <div class="stat"><div class="stat-num">81.7%</div><div class="stat-cap">agreement, RAGTruth</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-cap">runs local, no API</div></div>
+    </div>
+
+    <!-- ====================== INSTRUMENT (config) ====================== -->
+    <section class="config panel" id="instrument" aria-labelledby="cfg-eyebrow">
       <div class="eyebrow" id="cfg-eyebrow">instrument</div>
       <div class="readouts">
-        <span class="kv"><span class="k">model</span><span class="v" id="cfg-model">—</span></span>
-        <span class="kv"><span class="k">base_url</span><span class="v" id="cfg-base">—</span></span>
-        <span class="kv"><span class="k">api_style</span><span class="v" id="cfg-style">—</span></span>
-        <span class="kv"><span class="k">api_key</span><span class="v" id="cfg-key">—</span></span>
+        <span class="kv"><span class="k">model</span><span class="v" id="cfg-model">&mdash;</span></span>
+        <span class="kv"><span class="k">base_url</span><span class="v" id="cfg-base">&mdash;</span></span>
+        <span class="kv"><span class="k">api_style</span><span class="v" id="cfg-style">&mdash;</span></span>
+        <span class="kv"><span class="k">api_key</span><span class="v" id="cfg-key">&mdash;</span></span>
       </div>
       <div class="check">
         <button id="btn-check" class="btn" type="button">check connection</button>
@@ -28,6 +86,7 @@
       </div>
     </section>
 
+    <!-- ====================== INPUT ====================== -->
     <section class="input" aria-labelledby="in-eyebrow">
       <div class="eyebrow" id="in-eyebrow">input</div>
 
@@ -70,7 +129,7 @@
           retrieval failure from a generation failure.</p>
 
         <details class="gen-block">
-          <summary><span class="caret">▸</span><span class="eyebrow">ingest documents into the demo RAG</span></summary>
+          <summary><span class="caret">&#9656;</span><span class="eyebrow">ingest documents into the demo RAG</span></summary>
           <p class="mode-help">Load documents into the <strong>demo RAG endpoint</strong> (the system
             being tested) so it can answer questions about them. This POSTs to the endpoint's
             <code>/ingest</code> and rebuilds its retrieval index. <strong>This is different from
@@ -93,13 +152,13 @@
         </details>
 
         <details class="gen-block">
-          <summary><span class="caret">▸</span><span class="eyebrow">auto-generate test set from documents</span></summary>
+          <summary><span class="caret">&#9656;</span><span class="eyebrow">auto-generate test set from documents</span></summary>
           <p class="mode-help">The documents below MUST be the same corpus your endpoint retrieves
             over — otherwise every question becomes a false <code>retrieval_miss</code>. Pull them
             straight from the endpoint, or paste/upload them. An LLM then drafts
             <code>{question, expected_answer}</code> pairs — including deliberately
             <strong>unanswerable</strong> ones to probe retrieval — into the editable box below.</p>
-          <p class="gen-warning">⚠ Test set is AI-generated — <strong>review before trusting the
+          <p class="gen-warning">&#9888; Test set is AI-generated — <strong>review before trusting the
             verdicts.</strong> The expected answers are model-written, so this is a fast draft +
             human review, not fully trustworthy unattended. ragdx still needs your endpoint to
             return retrieved chunks, and the answer key is only as good as the generating model.</p>
@@ -128,7 +187,7 @@
           <button id="btn-live-example" class="btn" type="button">load example cases</button>
         </div>
         <details class="field-map">
-          <summary><span class="caret">▸</span><span class="eyebrow">field mapping (advanced)</span></summary>
+          <summary><span class="caret">&#9656;</span><span class="eyebrow">field mapping (advanced)</span></summary>
           <div class="map-grid">
             <label class="field"><span class="field-label">chunks key</span><input id="map-chunks" class="field-input" value="chunks"></label>
             <label class="field"><span class="field-label">chunk text key</span><input id="map-text" class="field-input" value="text"></label>
@@ -226,6 +285,6 @@
 
   </main>
 
-  <script src="/web/app.js?v=2"></script>
+  <script src="/web/app.js?v=3"></script>
 </body>
 </html>

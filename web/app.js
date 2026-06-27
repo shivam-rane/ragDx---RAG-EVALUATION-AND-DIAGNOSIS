@@ -2,52 +2,31 @@
 /* RAG·DX frontend. Renders exactly what /diagnose returns — it never re-judges.
    All user-derived strings go in via textContent, never innerHTML. */
 
-// --- verdict signal table (colors per spec; labels match the backend) -------
+// --- verdict table — labels match the backend; colors live in CSS so the
+//     theme toggle recolors everything (we set data-verdict, CSS picks the hue).
 const VERDICT = {
-  retrieval_miss:     { color: "#C2410C", label: "RETRIEVAL MISS" },
-  retrieval_noise:    { color: "#B7791F", label: "RETRIEVAL NOISE" },
-  generation_failure: { color: "#BE123C", label: "GENERATION FAILURE" },
-  incomplete:         { color: "#2563EB", label: "INCOMPLETE" },
-  healthy:            { color: "#0E8A5F", label: "HEALTHY" },
-  error:              { color: "#5C6773", label: "ERROR" },
+  retrieval_miss:     { label: "RETRIEVAL MISS" },
+  retrieval_noise:    { label: "RETRIEVAL NOISE" },
+  generation_failure: { label: "GENERATION FAILURE" },
+  incomplete:         { label: "INCOMPLETE" },
+  healthy:            { label: "HEALTHY" },
+  error:              { label: "ERROR" },
 };
-const PASS = "#0E8A5F";
-const PARTIAL = "#2563EB";
-const DIM = "#5C6773";
 
-// per-verdict fault-bar states: which stage is lit and the status word
-function faultStates(verdict) {
-  const c = (VERDICT[verdict] || VERDICT.error).color;
-  switch (verdict) {
-    case "retrieval_miss":
-    case "retrieval_noise":
-      return {
-        retrieval: { state: "fault", status: "FAULT", color: c },
-        generation: { state: "dim", status: "not the cause", color: DIM },
-      };
-    case "generation_failure":
-      return {
-        retrieval: { state: "pass", status: "PASS", color: PASS },
-        generation: { state: "fault", status: "FAULT", color: c },
-      };
-    case "incomplete":
-      return {
-        retrieval: { state: "partial", status: "PARTIAL", color: PARTIAL },
-        generation: { state: "pass", status: "PASS", color: PASS },
-      };
-    case "healthy":
-      return {
-        retrieval: { state: "pass", status: "PASS", color: PASS },
-        generation: { state: "pass", status: "PASS", color: PASS },
-        clean: true,
-      };
-    default: // error
-      return {
-        retrieval: { state: "dim", status: "—", color: DIM },
-        generation: { state: "dim", status: "ERROR", color: DIM },
-      };
-  }
-}
+// signal-trace layout per verdict: where the line ruptures (node), each segment's
+// state (flow = accent / broken = grey dashed), each stage label's state
+// (ok = reached / fault = the rupture / dim = never reached), and the node symbol.
+const SIGNAL = {
+  retrieval_miss:     { q: "ok",  seg1: "flow",   node: "retrieval",  ret: "fault", seg2: "broken", gen: "dim",   sym: "✗" },
+  retrieval_noise:    { q: "ok",  seg1: "flow",   node: "retrieval",  ret: "fault", seg2: "broken", gen: "dim",   sym: "✗" },
+  generation_failure: { q: "ok",  seg1: "flow",   node: "generation", ret: "ok",    seg2: "flow",   gen: "fault", sym: "✗" },
+  incomplete:         { q: "ok",  seg1: "flow",   node: "generation", ret: "ok",    seg2: "flow",   gen: "fault", sym: "≈" },
+  healthy:            { q: "ok",  seg1: "flow",   node: null,         ret: "ok",    seg2: "flow",   gen: "ok",    sym: "✓" },
+  error:              { q: "dim", seg1: "broken", node: "retrieval",  ret: "dim",   seg2: "broken", gen: "dim",   sym: "?" },
+};
+
+// verdicts that render as a quiet, collapsed card (header + question, click to open)
+const COLLAPSED = new Set(["healthy"]);
 
 // --- tiny DOM helpers -------------------------------------------------------
 function el(tag, cls, text) {
@@ -58,58 +37,61 @@ function el(tag, cls, text) {
 }
 function $(id) { return document.getElementById(id); }
 
-// --- fault bar (the hero element) ------------------------------------------
-function segment(label, s) {
-  const seg = el("div", "seg");
-  seg.dataset.state = s.state;
-  seg.style.setProperty("--seg", s.color);
-  seg.appendChild(el("div", "seg-label", label));
-  const track = el("div", "seg-track");
-  const fill = el("div", "seg-fill");
-  fill.dataset.state = s.state;
-  track.appendChild(fill);
-  seg.appendChild(track);
-  seg.appendChild(el("div", "seg-status", s.status));
-  return seg;
+// --- signal-trace (the signature element) ----------------------------------
+function sigLabel(text, state, sym) {
+  const s = el("span", "sig-label", sym ? `${text} ${sym}` : text);
+  s.dataset.state = state;
+  return s;
+}
+function sigSeg(state) {
+  const d = el("div", "sig-seg");
+  d.dataset.state = state;
+  return d;
+}
+function sigNode() {
+  const n = el("div", "sig-node");
+  n.appendChild(el("div", "sig-node-dot"));
+  return n;
 }
 
-function faultBar(states) {
-  const bar = el("div", "faultbar");
+// Build the pipeline graphic  query ─ retrieval ─ generation  with the rupture
+// node at the failed stage. Hues come from CSS via data-verdict (theme-safe).
+function signalTrace(verdict) {
+  const c = SIGNAL[verdict] || SIGNAL.error;
+  const t = el("div", "signal");
+  t.dataset.verdict = verdict;
+  t.setAttribute("role", "img");
+  t.setAttribute("aria-label", `Signal trace — ${(VERDICT[verdict] || VERDICT.error).label}`);
+
+  t.appendChild(sigLabel("query", c.q));
+  t.appendChild(sigSeg(c.seg1));
+  if (c.node === "retrieval") t.appendChild(sigNode());
+  t.appendChild(sigLabel("retrieval", c.ret, c.node === "retrieval" ? c.sym : null));
+  t.appendChild(sigSeg(c.seg2));
+  if (c.node === "generation") t.appendChild(sigNode());
+  const genSym = c.node === "generation" || verdict === "healthy" ? c.sym : null;
+  t.appendChild(sigLabel("generation", c.gen, genSym));
+  return t;
+}
+
+// proportional verdict-distribution bar: block widths ∝ counts (flex-grow = count).
+function renderDistribution(summary) {
+  const bar = el("div", "dist");
   bar.setAttribute("role", "img");
-  bar.setAttribute(
-    "aria-label",
-    `Fault localization. Retrieval: ${states.retrieval.status}. ` +
-      `Generation: ${states.generation.status}.`
-  );
-  bar.appendChild(segment("RETRIEVAL", states.retrieval));
-  const conn = el("div", "connector" + (states.clean ? " clean" : ""), "▶");
-  conn.setAttribute("aria-hidden", "true");
-  bar.appendChild(conn);
-  bar.appendChild(segment("GENERATION", states.generation));
-  return bar;
-}
-
-// aggregate fault bar derived from the summary counts
-function aggregateFaultBar(summary) {
-  if (summary.failures === 0) {
-    return faultBar({
-      retrieval: { state: "pass", status: "PASS", color: PASS },
-      generation: { state: "pass", status: "PASS", color: PASS },
-      clean: true,
-    });
+  bar.setAttribute("aria-label", "Verdict distribution");
+  let any = false;
+  for (const v of CHIP_ORDER) {
+    const n = summary.counts[v] || 0;
+    if (!n) continue;
+    any = true;
+    const block = el("div", "dist-block");
+    block.dataset.verdict = v;
+    block.style.flexGrow = String(n);
+    block.appendChild(el("div", "dist-label", (VERDICT[v] || VERDICT.error).label));
+    block.appendChild(el("div", "dist-n", n));
+    bar.appendChild(block);
   }
-  const ret = summary.retrieval_side;
-  const gen = summary.generation_side;
-  return faultBar({
-    retrieval:
-      ret > 0
-        ? { state: "fault", status: `${ret} FAULT`, color: "#B7791F" }
-        : { state: "pass", status: "0 clear", color: PASS },
-    generation:
-      gen > 0
-        ? { state: "fault", status: `${gen} FAULT`, color: "#BE123C" }
-        : { state: "pass", status: "0 clear", color: PASS },
-  });
+  return any ? bar : null;
 }
 
 // --- summary block ----------------------------------------------------------
@@ -125,25 +107,11 @@ const CHIP_ORDER = [
 function renderSummary(data) {
   const s = data.summary;
   const wrap = el("section", "summary panel");
-  wrap.appendChild(el("div", "eyebrow", "diagnosis · summary"));
+  wrap.appendChild(el("div", "verdict-eyebrow", "◢ VERDICT"));
   wrap.appendChild(el("h1", "headline", s.headline));
-  wrap.appendChild(aggregateFaultBar(s));
-
-  const chips = el("div", "chips");
-  for (const v of CHIP_ORDER) {
-    const n = s.counts[v] || 0;
-    if (!n) continue;
-    const chip = el("span", "chip");
-    chip.style.setProperty("--chip", (VERDICT[v] || VERDICT.error).color);
-    chip.appendChild(el("span", "dot"));
-    chip.appendChild(el("span", "tag-text", (VERDICT[v] || VERDICT.error).label));
-    chip.appendChild(el("span", "n", n));
-    chips.appendChild(chip);
-  }
-  wrap.appendChild(chips);
-  wrap.appendChild(
-    el("div", "counts-meta", `total ${s.total} · errors ${s.errors}`)
-  );
+  const dist = renderDistribution(s);
+  if (dist) wrap.appendChild(dist);
+  wrap.appendChild(el("div", "counts-meta", `total ${s.total} · errors ${s.errors}`));
   return wrap;
 }
 
@@ -188,32 +156,69 @@ function chunkRow(chunk) {
 
 function renderCard(r, index) {
   const meta = VERDICT[r.verdict] || VERDICT.error;
-  const card = el("article", "card");
-  card.style.setProperty("--rule", meta.color);
+  const collapsed = COLLAPSED.has(r.verdict);
+  const card = el("article", "card" + (collapsed ? " is-collapsed" : ""));
+  card.dataset.verdict = r.verdict;
 
-  const head = el("div", "card-head");
-  const tag = el("span", "tag", meta.label);
-  head.appendChild(tag);
-  head.appendChild(el("span", "card-index", String(index + 1).padStart(2, "0")));
-  card.appendChild(head);
+  // colored header bar: verdict label + index
+  const bar = el("div", "card-bar");
+  bar.appendChild(el("span", "tag", meta.label));
+  bar.appendChild(el("span", "card-index", String(index + 1).padStart(2, "0")));
+  card.appendChild(bar);
 
-  card.appendChild(el("div", "question", r.question));
-  card.appendChild(faultBar(faultStates(r.verdict)));
+  const body = el("div", "card-body");
+  body.appendChild(el("div", "question", r.question));
+  card.appendChild(body);
 
-  const why = el("div", "why");
-  why.appendChild(el("div", "eyebrow", "why"));
-  why.appendChild(el("p", null, r.lead || ""));
-  card.appendChild(why);
+  if (!collapsed) {
+    // failure / error card — fully expanded and visually dominant.
+    body.appendChild(cardDetail(r));
+    return card;
+  }
 
-  const fix = el("div", "fix");
-  fix.appendChild(el("span", "fix-label", "FIX →"));
-  fix.appendChild(el("span", "fix-text", r.fix || ""));
-  card.appendChild(fix);
+  // quiet healthy card — header + question only; click/Enter opens the full card.
+  bar.setAttribute("role", "button");
+  bar.setAttribute("tabindex", "0");
+  bar.setAttribute("aria-expanded", "false");
+  const expand = () => {
+    if (!card.classList.contains("is-collapsed")) return;
+    card.classList.remove("is-collapsed");
+    bar.setAttribute("aria-expanded", "true");
+    body.appendChild(cardDetail(r));
+    // newly-added chunk meters missed the initial animation pass — fill them now.
+    card.querySelectorAll(".chunk-meter-fill").forEach((f) => {
+      f.style.width = (f.dataset.width || "0") + "%";
+    });
+  };
+  bar.addEventListener("click", expand);
+  bar.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); expand(); }
+  });
+  return card;
+}
+
+// The expanded detail shared by failure cards and click-expanded healthy cards:
+// mini signal-trace, why, FIX, generated/expected, and the retrieved context.
+function cardDetail(r) {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(signalTrace(r.verdict));
+
+  if (r.lead) {
+    const why = el("div", "why");
+    why.appendChild(el("p", null, r.lead));
+    frag.appendChild(why);
+  }
+  if (r.fix) {
+    const fix = el("div", "fix");
+    fix.appendChild(el("span", "fix-label", "FIX → "));
+    fix.appendChild(el("span", "fix-text", r.fix));
+    frag.appendChild(fix);
+  }
 
   const cols = el("div", "two-col");
   cols.appendChild(column("generated", r.generated_answer));
   cols.appendChild(column("expected", r.expected_answer));
-  card.appendChild(cols);
+  frag.appendChild(cols);
 
   const chunks = r.chunks || [];
   const ctx = el("details", "context");
@@ -227,9 +232,8 @@ function renderCard(r, index) {
   ctx.addEventListener("toggle", () => {
     summary.querySelector(".caret").textContent = ctx.open ? "▾" : "▸";
   });
-  card.appendChild(ctx);
-
-  return card;
+  frag.appendChild(ctx);
+  return frag;
 }
 
 // --- render the whole report ------------------------------------------------
@@ -625,5 +629,38 @@ $("live-url").addEventListener("change", () => probeCorpus($("live-url").value.t
 document.querySelectorAll(".mode").forEach((b) =>
   b.addEventListener("click", () => setMode(b.dataset.mode))
 );
+
+// --- theme toggle (in-memory only; no localStorage in this sandbox) ---------
+let theme = "dark";
+function applyTheme(t) {
+  theme = t;
+  document.documentElement.dataset.theme = t;
+  const btn = $("theme-toggle");
+  if (btn) {
+    btn.textContent = t === "dark" ? "☽" : "☀"; // ☽ moon on dark, ☀ sun on light
+    btn.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  }
+}
+$("theme-toggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+
+// --- hero CTAs + nav: scroll to the instrument / jump to the benchmark tab --
+function scrollToInstrument() {
+  document.getElementById("instrument").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function showBenchmark() {
+  setMode("validation");
+  scrollToInstrument();
+}
+$("cta-run").addEventListener("click", scrollToInstrument);
+$("cta-benchmark").addEventListener("click", showBenchmark);
+document.querySelectorAll("[data-nav]").forEach((a) =>
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (a.dataset.nav === "benchmark") showBenchmark();
+    else scrollToInstrument();
+  })
+);
+
+applyTheme("dark");
 setMode("sample");
 loadConfig();
