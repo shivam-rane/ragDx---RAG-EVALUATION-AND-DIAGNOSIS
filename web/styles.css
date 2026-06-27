@@ -209,13 +209,14 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   margin-bottom: 28px;
 }
 
-/* full-width headline — one line, dominates the hero */
+/* full-width headline — one dense, packed line that dominates the hero */
 .hero-title {
   font-family: var(--sans);
-  font-size: clamp(32px, 8.5vw, 90px);
+  font-size: clamp(30px, 9vw, 104px);
   font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.82;
+  letter-spacing: -0.07em;
+  word-spacing: -0.08em;
+  line-height: 0.85;
   margin: 0;
   white-space: nowrap;
 }
@@ -225,15 +226,25 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   padding: 0 10px;
 }
 
+/* lower row: pitch grows on the left, CTAs anchor right — no dead zone */
+.hero-lower {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px 48px;
+  flex-wrap: wrap;
+}
 .hero-pitch {
   font-size: 18px;
   font-weight: 500;
   color: var(--text-muted);
   line-height: 1.55;
-  max-width: 480px;
-  margin: 0 0 38px;
+  max-width: 560px;
+  flex: 1 1 360px;
+  margin: 0;
 }
 .hero-pitch .hl { color: var(--text); background: var(--hl-bg); padding: 1px 7px; }
+.hero-cta { flex: 0 0 auto; }
 
 /* 3-column row under the headline: two fault blocks + a live verdict card */
 .fault-row {

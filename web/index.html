@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/web/styles.css?v=6">
+  <link rel="stylesheet" href="/web/styles.css?v=7">
 </head>
 <body>
   <main class="wrap">
@@ -57,24 +57,16 @@
         </div>
       </div>
 
-      <p class="hero-pitch">RAG answers fail for two reasons: the retriever missed, or the model
-        fumbled. Every other tool hands you a score and a shrug.
-        <span class="hl">ragdx tells you which.</span></p>
+      <!-- lower row: pitch (left) + CTAs (right) so the width stays balanced -->
+      <div class="hero-lower">
+        <p class="hero-pitch">RAG answers fail for two reasons: the retriever missed, or the model
+          fumbled. Every other tool hands you a score and a shrug.
+          <span class="hl">ragdx tells you which.</span></p>
 
-      <!-- SIGNATURE signal-trace (big) -->
-      <div class="signal is-hero" data-verdict="retrieval_miss" role="img"
-        aria-label="Signal trace: the query reaches retrieval, then the line breaks — generation is never reached.">
-        <span class="sig-label" data-state="ok">query</span>
-        <div class="sig-seg" data-state="flow"></div>
-        <div class="sig-node"><div class="sig-node-dot"></div></div>
-        <span class="sig-label" data-state="fault">retrieval &#10007;</span>
-        <div class="sig-seg" data-state="broken"></div>
-        <span class="sig-label" data-state="dim">generation</span>
-      </div>
-
-      <div class="hero-cta">
-        <button class="cta cta-primary" id="cta-run" type="button">Run a diagnosis &rarr;</button>
-        <button class="cta cta-ghost" id="cta-benchmark" type="button">See the benchmark</button>
+        <div class="hero-cta">
+          <button class="cta cta-primary" id="cta-run" type="button">Run a diagnosis &rarr;</button>
+          <button class="cta cta-ghost" id="cta-benchmark" type="button">See the benchmark</button>
+        </div>
       </div>
     </section>
 
@@ -301,6 +293,6 @@
 
   </main>
 
-  <script src="/web/app.js?v=6"></script>
+  <script src="/web/app.js?v=7"></script>
 </body>
 </html>
