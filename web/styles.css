@@ -209,13 +209,24 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   margin-bottom: 28px;
 }
 
+/* 2-column hero row: headline (left) + stacked fault blocks (right) */
+.hero-top {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+.hero-left { min-width: 0; }
+.hero-left .pill { margin-bottom: 22px; }
+
 .hero-title {
   font-family: var(--sans);
-  font-size: clamp(54px, 9vw, 82px);
+  font-size: clamp(48px, 5vw, 72px);
   font-weight: 800;
   letter-spacing: -0.05em;
-  line-height: 0.85;
-  margin: 0 0 32px;
+  line-height: 0.82;
+  margin: 0;
 }
 .hero-title .break {
   background: var(--fault-retrieval);
@@ -233,19 +244,21 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 }
 .hero-pitch .hl { color: var(--text); background: var(--hl-bg); padding: 1px 7px; }
 
-/* two-fault grid */
-.fault-grid { display: flex; border: var(--bw) solid var(--border); margin-bottom: 36px; }
-.fault-cell { flex: 1; padding: 20px; }
-.fault-cell:first-child { border-right: var(--bw) solid var(--border); }
-.fault-tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  margin-bottom: 8px;
+/* right column: two stacked fault blocks with a thick colored left accent */
+.hero-right { display: flex; flex-direction: column; gap: 16px; }
+.fault-block {
+  border: var(--bw) solid var(--border);
+  border-left: 4px solid var(--neutral);
+  background: var(--surface);
+  padding: 18px 22px;
 }
-.fault-tag[data-stage="retrieval"] { color: var(--fault-retrieval); }
-.fault-tag[data-stage="generation"] { color: var(--fault-generation); }
+.fault-block[data-stage="retrieval"] { border-left-color: var(--fault-retrieval); }
+.fault-block[data-stage="generation"] { border-left-color: var(--fault-generation); }
+.fault-tag { font-family: var(--mono); font-size: 11px; margin-bottom: 8px; }
+.fault-block[data-stage="retrieval"] .fault-tag { color: var(--fault-retrieval); }
+.fault-block[data-stage="generation"] .fault-tag { color: var(--fault-generation); }
 .fault-name {
-  font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px;
+  font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px;
 }
 .fault-desc { font-size: 13px; color: var(--text-muted); }
 
@@ -669,6 +682,11 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* ============================================================================
    RESPONSIVE
    ========================================================================== */
+/* stack the hero's 2-column row (headline on top, fault blocks below) */
+@media (max-width: 900px) {
+  .hero-top { grid-template-columns: 1fr; gap: 28px; }
+}
+
 @media (max-width: 760px) {
   .wrap { border-left: none; border-right: none; }
   .masthead, .hero, .stat-strip { padding-left: 20px; padding-right: 20px; }

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/web/styles.css?v=4">
+  <link rel="stylesheet" href="/web/styles.css?v=5">
 </head>
 <body>
   <main class="wrap">
@@ -26,8 +26,31 @@
 
     <!-- ====================== HERO ====================== -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="pill">STOP GUESSING WHICH HALF IS BROKEN</div>
-      <h1 class="hero-title" id="hero-title">WHERE<br>DID IT<br><span class="break">BREAK?</span></h1>
+
+      <!-- 2-column top row: headline (left) + stacked fault blocks (right) -->
+      <div class="hero-top">
+        <div class="hero-left">
+          <div class="pill">STOP GUESSING WHICH HALF IS BROKEN</div>
+          <h1 class="hero-title" id="hero-title">WHERE<br>DID IT<br><span class="break">BREAK?</span></h1>
+        </div>
+
+        <div class="hero-right">
+          <div class="fault-block" data-stage="retrieval">
+            <div class="fault-tag">FAULT A</div>
+            <div class="fault-name">RETRIEVAL</div>
+            <div class="fault-desc">never found the chunk</div>
+          </div>
+          <div class="fault-block" data-stage="generation">
+            <div class="fault-tag">FAULT B</div>
+            <div class="fault-name">GENERATION</div>
+            <div class="fault-desc">ignored the chunk</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="hero-pitch">RAG answers fail for two reasons: the retriever missed, or the model
+        fumbled. Every other tool hands you a score and a shrug.
+        <span class="hl">ragdx tells you which.</span></p>
 
       <!-- SIGNATURE signal-trace (big) -->
       <div class="signal is-hero" data-verdict="retrieval_miss" role="img"
@@ -38,24 +61,6 @@
         <span class="sig-label" data-state="fault">retrieval &#10007;</span>
         <div class="sig-seg" data-state="broken"></div>
         <span class="sig-label" data-state="dim">generation</span>
-      </div>
-
-      <p class="hero-pitch">RAG answers fail for two reasons: the retriever missed, or the model
-        fumbled. Every other tool hands you a score and a shrug.
-        <span class="hl">ragdx tells you which.</span></p>
-
-      <!-- two-fault grid -->
-      <div class="fault-grid">
-        <div class="fault-cell">
-          <div class="fault-tag" data-stage="retrieval">FAULT A</div>
-          <div class="fault-name">RETRIEVAL</div>
-          <div class="fault-desc">the chunk was never found</div>
-        </div>
-        <div class="fault-cell">
-          <div class="fault-tag" data-stage="generation">FAULT B</div>
-          <div class="fault-name">GENERATION</div>
-          <div class="fault-desc">the model ignored the chunk</div>
-        </div>
       </div>
 
       <div class="hero-cta">
@@ -287,6 +292,6 @@
 
   </main>
 
-  <script src="/web/app.js?v=4"></script>
+  <script src="/web/app.js?v=5"></script>
 </body>
 </html>
