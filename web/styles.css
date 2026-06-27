@@ -209,16 +209,14 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   margin-bottom: 28px;
 }
 
-/* full-width headline — one dense, packed line that dominates the hero */
+/* two-line headline that dominates the hero (WHERE DID IT / BREAK?) */
 .hero-title {
   font-family: var(--sans);
   font-size: clamp(30px, 9vw, 104px);
   font-weight: 800;
   letter-spacing: -0.07em;
-  word-spacing: -0.08em;
   line-height: 0.85;
   margin: 0;
-  white-space: nowrap;
 }
 .hero-title .break {
   background: var(--fault-retrieval);
