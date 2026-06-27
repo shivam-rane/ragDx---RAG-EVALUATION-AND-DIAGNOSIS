@@ -209,24 +209,15 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
   margin-bottom: 28px;
 }
 
-/* 2-column hero row: headline (left) + stacked fault blocks (right) */
-.hero-top {
-  display: grid;
-  grid-template-columns: 1fr 0.75fr;
-  gap: 44px;
-  align-items: center;
-  margin-bottom: 40px;
-}
-.hero-left { min-width: 0; }
-.hero-left .pill { margin-bottom: 22px; }
-
+/* full-width headline — one line, dominates the hero */
 .hero-title {
   font-family: var(--sans);
-  font-size: clamp(48px, 5vw, 72px);
+  font-size: clamp(32px, 8.5vw, 90px);
   font-weight: 800;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.06em;
   line-height: 0.82;
   margin: 0;
+  white-space: nowrap;
 }
 .hero-title .break {
   background: var(--fault-retrieval);
@@ -244,23 +235,48 @@ button, input, textarea, select { font-family: inherit; color: inherit; }
 }
 .hero-pitch .hl { color: var(--text); background: var(--hl-bg); padding: 1px 7px; }
 
-/* right column: two stacked fault blocks with a thick colored left accent */
-.hero-right { display: flex; flex-direction: column; gap: 16px; }
+/* 3-column row under the headline: two fault blocks + a live verdict card */
+.fault-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 12px;
+  align-items: stretch;
+  margin: 32px 0 38px;
+}
 .fault-block {
   border: var(--bw) solid var(--border);
   border-left: 4px solid var(--neutral);
   background: var(--surface);
-  padding: 18px 22px;
+  padding: 18px 20px;
 }
 .fault-block[data-stage="retrieval"] { border-left-color: var(--fault-retrieval); }
 .fault-block[data-stage="generation"] { border-left-color: var(--fault-generation); }
 .fault-tag { font-family: var(--mono); font-size: 11px; margin-bottom: 8px; }
 .fault-block[data-stage="retrieval"] .fault-tag { color: var(--fault-retrieval); }
 .fault-block[data-stage="generation"] .fault-tag { color: var(--fault-generation); }
-.fault-name {
-  font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px;
-}
+.fault-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
 .fault-desc { font-size: 13px; color: var(--text-muted); }
+
+/* live verdict card (cell 3) */
+.verdict-card {
+  border: var(--bw) solid var(--border);
+  background: var(--surface);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.vc-label {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+/* the mini trace sits bare inside the card (the card is its frame) */
+.verdict-card .signal { border: none; background: transparent; padding: 0; }
+.vc-chip {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  background: var(--accent); color: var(--on-accent);
+  padding: 7px 10px; align-self: flex-start; margin-top: auto;
+}
 
 .hero-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .cta {
@@ -682,14 +698,10 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 /* ============================================================================
    RESPONSIVE
    ========================================================================== */
-/* stack the hero's 2-column row (headline on top, fault blocks below) */
-@media (max-width: 900px) {
-  .hero-top { grid-template-columns: 1fr; gap: 28px; }
-}
-
 @media (max-width: 760px) {
   .wrap { border-left: none; border-right: none; }
   .masthead, .hero, .stat-strip { padding-left: 20px; padding-right: 20px; }
+  .fault-row { grid-template-columns: 1fr; }
   .config, .input, .results { margin-left: 16px; margin-right: 16px; }
   .map-grid, .two-col { grid-template-columns: 1fr; }
   .val-metrics { grid-template-columns: 1fr 1fr; }
