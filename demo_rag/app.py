@@ -17,7 +17,10 @@ your existing .env just works). It imports nothing from ragdx.
 
 from __future__ import annotations
 
+import json
 import os
+import sys
+import tempfile
 import threading
 from functools import lru_cache
 from pathlib import Path
@@ -43,13 +46,110 @@ app.add_middleware(
 TOP_K = 4
 
 # --------------------------------------------------------------------------
-# Mutable corpus state. The corpus starts as the built-in DOCS and is replaced
-# (or extended) by /ingest. A lock guards the swap because FastAPI runs sync
-# endpoints in a threadpool, so /ask and /ingest can overlap.
+# Startup corpus restore. demo_rag's corpus is in-memory, so a restart would
+# normally drop everything that was /ingest-ed and revert to the built-in DOCS.
+# To survive restarts, on boot we look for a corpus backup (a /corpus snapshot,
+# shaped {"documents": [...]}). If it's present AND valid we start from it;
+# otherwise we fall back to the built-in corpus. This is safe by construction:
+# any missing file, unreadable file, bad JSON, wrong shape, or empty result
+# yields the default corpus rather than an error.
+#
+# The backup path defaults to ``demo_rag_corpus_backup.json`` at the repo root
+# (the parent of this package) and can be overridden with DEMO_RAG_CORPUS_BACKUP.
+# --------------------------------------------------------------------------
+
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _backup_path() -> Path:
+    """Resolve the corpus-backup file (env override, else repo-root default)."""
+    override = os.environ.get("DEMO_RAG_CORPUS_BACKUP")
+    return Path(override) if override else _REPO_ROOT / "demo_rag_corpus_backup.json"
+
+
+def _read_corpus_backup(path: Path) -> list[str] | None:
+    """Return validated documents from a corpus backup, or None to use defaults.
+
+    Returns None (never raises) for every failure mode: the file is absent or
+    unreadable, the JSON is malformed, the shape isn't {"documents": [str, ...]},
+    or the result is empty after dropping non-string / blank entries.
+    """
+    if not path.is_file():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("documents"), list):
+        return None
+    cleaned = [s.strip() for s in data["documents"] if isinstance(s, str) and s.strip()]
+    return cleaned or None
+
+
+def _initial_corpus() -> tuple[list[str], TfidfRetriever]:
+    """Build the starting corpus: the backup if usable, else the built-in DOCS."""
+    backup = _read_corpus_backup(_backup_path())
+    if backup is not None:
+        try:
+            retriever = TfidfRetriever(backup)
+        except Exception as exc:  # noqa: BLE001 - any index-build failure -> defaults
+            print(
+                f"demo_rag: corpus backup present but unusable ({exc}); "
+                "starting from the built-in corpus.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"demo_rag: restored {len(backup)} chunks from {_backup_path()}.",
+                file=sys.stderr,
+            )
+            return backup, retriever
+    docs = list(DOCS)
+    return docs, TfidfRetriever(docs)
+
+
+def _save_corpus_backup(docs: list[str]) -> None:
+    """Persist the corpus to the backup file with an atomic write.
+
+    Pairs with _read_corpus_backup: every successful /ingest writes the new
+    corpus here so it is restored on the next boot. The write is atomic — we
+    write a temp file in the same directory, fsync it, then os.replace() it over
+    the target, so a crash mid-write can never leave a half-written (corrupt)
+    backup; the old backup stays intact until the new one is complete.
+
+    Best-effort: any failure is logged and swallowed so a save problem (e.g. a
+    read-only disk) never breaks the /ingest response.
+    """
+    path = _backup_path()
+    tmp: str | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps({"documents": docs}, ensure_ascii=False)
+        fd, tmp = tempfile.mkstemp(dir=str(path.parent), prefix=".corpus_backup_", suffix=".tmp")
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)  # atomic on the same filesystem
+        tmp = None  # consumed by replace; nothing to clean up
+    except Exception as exc:  # noqa: BLE001 - persistence is best-effort
+        print(f"demo_rag: failed to save corpus backup ({exc}); continuing.", file=sys.stderr)
+    finally:
+        if tmp is not None and os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+
+# --------------------------------------------------------------------------
+# Mutable corpus state. The corpus starts from _initial_corpus() (restored
+# backup or built-in DOCS) and is replaced (or extended) by /ingest. A lock
+# guards the swap because FastAPI runs sync endpoints in a threadpool, so
+# /ask and /ingest can overlap.
 # --------------------------------------------------------------------------
 _lock = threading.Lock()
-_docs: list[str] = list(DOCS)
-_retriever = TfidfRetriever(_docs)
+_docs, _retriever = _initial_corpus()
 
 
 class AskRequest(BaseModel):
@@ -192,6 +292,9 @@ async def ingest(request: Request) -> dict:
         retriever = TfidfRetriever(docs)  # build before swapping, so /ask never sees a half-state
         _docs, _retriever = docs, retriever
         total = len(_docs)
+    # Persist the new corpus (outside the lock — disk I/O shouldn't block /ask)
+    # so it survives a restart. Best-effort: a save failure never fails /ingest.
+    _save_corpus_backup(docs)
     return {"status": "ok", "mode": mode, "chunks_ingested": len(new_chunks), "documents": total}
 
 
