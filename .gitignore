@@ -7,7 +7,13 @@ build/
 dist/
 .venv/
 venv/
+
+# Secrets / credentials (keep the placeholder template tracked)
 .env
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Tooling
 .pytest_cache/
