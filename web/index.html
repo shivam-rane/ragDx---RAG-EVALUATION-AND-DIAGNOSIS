@@ -224,7 +224,7 @@
       <!-- 1 · header strip -->
       <div class="bench-strip">
         <span class="bench-strip-id">RAGDX / BENCHMARK</span>
-        <span class="bench-strip-tag">LOCAL JUDGE qwen2.5:7b &middot; n=30 &middot; STATIC SNAPSHOT</span>
+        <span class="bench-strip-tag">LOCAL JUDGE qwen2.5:7b &middot; n=60 &middot; STATIC SNAPSHOT</span>
       </div>
 
       <!-- 2 · page hero -->
@@ -233,8 +233,8 @@
         <h1 class="bench-headline" id="bench-headline">VALIDATED AGAINST<br><span class="hl-block">HUMAN LABELS</span></h1>
         <p class="bench-lead">ragdx's verdicts — from the <strong>qwen2.5:7b</strong> judge it ships
           with, running fully locally with no API — were checked against <strong>RAGTruth</strong>, a
-          human-labeled hallucination dataset. Across <strong>30 traces</strong> the diagnosis agreed
-          with the human annotators <strong>76.7%</strong> of the time, measured against labels people
+          human-labeled hallucination dataset. Across <strong>60 traces</strong> the diagnosis agreed
+          with the human annotators <strong>73.3%</strong> of the time, measured against labels people
           wrote, not against ragdx's own output.</p>
       </header>
 
@@ -242,8 +242,8 @@
       <div class="bench-metrics">
         <div class="bench-metric is-headline">
           <div class="bench-metric-label">AGREEMENT</div>
-          <div class="bench-metric-value">76.7%</div>
-          <div class="bench-metric-sub">23 / 30 traces</div>
+          <div class="bench-metric-value">73.3%</div>
+          <div class="bench-metric-sub">44 / 60 traces</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">PRECISION</div>
@@ -252,12 +252,12 @@
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">RECALL</div>
-          <div class="bench-metric-value">0.12</div>
+          <div class="bench-metric-value">0.06</div>
           <div class="bench-metric-sub">real that were caught</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">F1</div>
-          <div class="bench-metric-value">0.22</div>
+          <div class="bench-metric-value">0.11</div>
           <div class="bench-metric-sub">harmonic mean</div>
         </div>
       </div>
@@ -274,7 +274,7 @@
             <div class="bench-fact"><dt>scoring mode</dt><dd>faithfulness</dd></div>
             <div class="bench-fact"><dt>gold answer</dt><dd>none — grounding only</dd></div>
             <div class="bench-fact"><dt>judge model</dt><dd>qwen2.5:7b (local Ollama)</dd></div>
-            <div class="bench-fact"><dt>sample</dt><dd>30 traces · no API</dd></div>
+            <div class="bench-fact"><dt>sample</dt><dd>60 traces · no API</dd></div>
           </dl>
         </div>
 
@@ -291,8 +291,8 @@
             <tbody>
               <tr>
                 <th scope="row">pred &#10003;</th>
-                <td class="cm-cell cm-tn"><span class="cm-n">22</span></td>
-                <td class="cm-cell cm-fn"><span class="cm-n">7</span><span class="cm-note">missed</span></td>
+                <td class="cm-cell cm-tn"><span class="cm-n">43</span></td>
+                <td class="cm-cell cm-fn"><span class="cm-n">16</span><span class="cm-note">missed</span></td>
               </tr>
               <tr>
                 <th scope="row">pred &#10007;</th>
@@ -307,10 +307,11 @@
       <!-- 5 · interpretation note -->
       <p class="bench-note">
         <strong>The shipped local judge (qwen2.5:7b) trades recall for zero setup.</strong>
-        Everything it flagged was a real hallucination (precision 1.00), but it catches only a
-        fraction of them (recall 0.12, 1 of 8 here) — it runs fully locally with no API, and that is
-        the trade. A larger judge raises recall substantially. On 30 rows with just 8 hallucinations
-        this recall is a noisy lower bound, not a final figure.
+        The one answer it flagged was a real hallucination (precision 1.00), but it catches almost
+        none of them (recall 0.06 — 1 of 17). It runs fully locally with no API, and that is the
+        trade; a larger judge raises recall substantially. The 60-row sample confirms this is the
+        7b's real behaviour, not sampling noise — so read the headline agreement with care, since on
+        a mostly-faithful set a judge that rarely flags still scores ~73%.
       </p>
 
       <!-- 6 · reproduce -->
@@ -318,7 +319,7 @@
         <div class="eyebrow">REPRODUCE</div>
         <div class="bench-term">
           <span class="bench-term-dollar">$</span>
-          <code>ragdx benchmark --n 30   # local qwen2.5:7b, no API</code>
+          <code>ragdx benchmark --n 60   # local qwen2.5:7b, no API</code>
         </div>
       </div>
 

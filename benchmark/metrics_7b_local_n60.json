@@ -1,0 +1,17 @@
+{
+  "tag": "7b_local_n60",
+  "model": "qwen2.5:7b",
+  "n": 60,
+  "agreement_pct": 73.3,
+  "f1": 0.111,
+  "scored": 60,
+  "excluded": 0,
+  "confusion": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 16,
+    "tn": 43
+  },
+  "precision": 1.0,
+  "recall": 0.059
+}

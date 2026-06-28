@@ -1,0 +1,782 @@
+[
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "The Anne Frank House has revealed that Anne Frank and her older sister, Margot, likely died at least a month earlier than previously believed. The sisters, who were imprisoned in Nazi concentration camps during the Holocaust, were thought to have died in March 1945, just two weeks before the Bergen-Belsen camp was liberated. However, new research examining archives from the Red Cross, the International Tracing Service, the Bergen-Belsen Memorial, and survivor testimonies suggests that the sisters did not survive until March. The exact dates of their deaths remain unclear, but it is thought that both had symptoms of typhus, the disease they succumbed to, before February 7, 1945.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the new findings about Anne and Margot Frank's likely earlier death date, the examination of various archives, and the conclusion that they did not survive until March. The information is faithful to the retrieved chunk without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "New research released by the Anne Frank House reveals that Anne Frank and her older sister, Margot, died at least a month earlier than previously believed. The research involved re-examining archives and survivor testimonies, contradicting the previous date of death determined by Dutch authorities. In 1944, the sisters were arrested and sent to Auschwitz-Birkenau, and later separated and sent to the Bergen-Belsen camp. Witnesses described the terrible conditions at the camp, with overcrowding, lack of basic necessities, and a deadly typhus outbreak. The researchers concluded that it is unlikely the sisters survived until March, as witnesses reported symptoms before February 7. The exact dates of their deaths remain unclear. Despite the hardships she faced, Anne Frank's diary continues to be a beloved and influential book.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the new research findings about Anne and Margot's death date, the conditions at Bergen-Belsen camp, and the conclusion that they likely died earlier than previously thought. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "New research conducted by the Anne Frank House has revealed that Anne Frank and her sister Margot likely died in the Bergen-Belsen concentration camp at least a month earlier than previously believed. The researchers examined archives of the Red Cross, the International Training Service, and the Bergen-Belsen Memorial, as well as testimonies from survivors. Anne and Margot were separated from their mother and sent to work as slave labor in the camp, where they lived in overcrowded conditions with little water, sanitation, or food. The sisters contracted typhus, which was rampant in the camp, and are believed to have died before February 7, 2022. The exact dates of their deaths remain unclear, but witness accounts suggest that they had symptoms of the disease before then. The discovery has led to a reevaluation of the events surrounding Anne Frank's death and has prompted the Anne Frank House to issue a corrected statement regarding the date of her passing.",
+    "verdict": "generation_failure",
+    "faithful": false,
+    "rationale": "The faithful chunk (1) states that Anne and Margot died before February 7, 1945, not February 7, 2022. The rest of the information is supported by Chunk 1.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "UNFAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "Here is a summary of the article in 115 words or less:\n\nAnne Frank died of typhus in a Nazi concentration camp at age 15, two weeks after her supposed death on March 31, 1945. New research suggests that she and her sister Margot likely died at least a month earlier, contradicting previous estimates. The sisters were sent to the Bergen-Belsen camp in Germany after being arrested in Amsterdam in 1944. They endured harsh conditions, including lack of lighting, water, and sanitation, and were exposed to typhus due to poor hygiene. Witnesses reported that Anne and Margot exhibited symptoms before February 7, leading researchers to conclude that they likely died before March. Despite this, Anne's diary remains a powerful symbol of hope and resilience.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including Anne Frank's death date, new research findings, conditions in the Bergen-Belsen camp, and the cause of death. It does not introduce any unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "Seventy years ago, Anne Frank died of typhus in a Nazi concentration camp at the age of 15. New research suggests she and her sister Margot died earlier than previously thought, likely in February 1945 due to typhus. The sisters were sent to the Bergen-Belsen concentration camp after being separated from their mother, and witnesses described the conditions as brutal, with little food, water, or sanitation. The exact dates of death remain unknown, but it is believed that Margot died before Anne, who remained hopeful until the end.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including Anne Frank's death due to typhus in February 1945, her and her sister Margot being sent to Bergen-Belsen, the brutal conditions of the camp, and the uncertainty regarding their exact dates of death. The information is directly supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 116 words:",
+    "generated": "New research suggests that Anne Frank and her sister Margot died at least a month earlier than previously thought. According to the Anne Frank House, the sisters likely died in February or early March 1945, rather than the previously believed date of March 31. The researchers re-examined archives and testimonies of survivors, concluding that the sisters did not survive past February 7, due to the spread of typhus in the Bergen-Belsen concentration camp. Witnesses described the harsh conditions in the camp, including overcrowding, poor hygiene, and the spread of diseases like typhus. Despite the dire circumstances, Anne remained hopeful and convinced she would survive. Her diary remains a powerful symbol of her resilience and a reminder of the horrors of the Holocaust.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the new research findings about Anne and Margot's death date, the re-examination of archives and testimonies, the harsh conditions in the camp, and Anne's hopefulness. The information is consistent with the expected answer.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, oil tycoon J. Paul Getty's grandson, has died at the age of 47. The Los Angeles Police Department said Getty's death appears to have been from natural causes, and there was no foul play involved. A spokesman said Getty had several health issues and an autopsy will be conducted. There is currently no criminal investigation underway. The Getty family fortune is estimated to be about $5 billion.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The information in the generated answer is fully supported by Chunk 1, which provides all necessary details about Andrew Getty's death and the lack of foul play. The summary accurately covers the key points without adding unsupported information.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, one of the heirs to billions of oil money, has died of natural causes, according to the Los Angeles Police Department. The coroner's preliminary assessment suggests no foul play was involved. Getty, 47, had multiple health issues and an autopsy will be conducted. No criminal investigation is underway. Getty's parents released a statement confirming their son's death and asking for privacy. Andrew Getty was one of the grandchildren of oil tycoon J. Paul Getty, and the Getty family fortune is estimated to be around $5 billion. Getty had recently filed for a restraining order against an ex-girlfriend and cited his serious medical condition as a reason.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer is faithful and complete, as it accurately summarizes the key points from Chunk 1 within the 89-word limit. The information about Andrew Getty's death, his health issues, the lack of foul play, and his family background are all supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, one of the heirs to billions of oil money, appears to have died of natural causes. There was no foul play involved in his death, and an autopsy is scheduled. He had several health issues and some medication was found at his home. Andrew Getty was 47 years old and had recently filed for a restraining order against an ex-girlfriend. He had three brothers and three half-sisters.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including Andrew Getty's death by natural causes, his health issues, and the presence of medication at his home. It also includes relevant details about his recent restraining order request and family members, all supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, a billionaire heir to the Getty oil fortune, has died at 47. The cause of death is believed to be natural, with no signs of foul play. An autopsy will be conducted. Getty had several health issues and was recently granted a restraining order against an ex-girlfriend due to concerns over his medical condition.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The information in the generated answer is fully supported by Chunk 1, which provides all necessary details about Andrew Getty's death and health issues. The summary accurately captures the key points without adding any unsupported information.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, an heir to the Getty oil fortune, died of natural causes, the LA Police Department says. He was found dead at home with some medication present, but no foul play is suspected. Getty had filed for a restraining order against an ex-girlfriend, citing health concerns. His net worth was estimated to be $2.1 billion.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including Andrew Getty's status as an heir to the Getty fortune, his death of natural causes, the presence of medication at home, and his health concerns. The information is faithful and correct without any omissions.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 89 words:",
+    "generated": "Andrew Getty, an heir to the Getty oil fortune, has died at the age of 47. The Los Angeles Police Department has stated that there is no criminal investigation into his death, which is believed to have been due to natural causes. Getty had several health issues and medication was found at his home, although it is unclear whether he was taking it or what his medical history was. His parents, Ann and Gordon Getty, have requested privacy.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including Andrew Getty's age, his status as an heir to the Getty fortune, the cause of death stated by the police, and the presence of medication at his home. The summary is faithful to the information provided in the chunk without adding any unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "Iran is set to lift its ban on women attending sports events. Deputy Sports Minister Abdolhamid Ahmadi has said that a plan to allow \"women and families\" to enter sports stadiums will come into effect next year. It remains unclear which games women will be permitted to attend. Following the Islamic Revolution in 1979, Iranian authorities banned women from attending men's sports events, deeming mixed crowds to be un-Islamic. The ban was briefly lifted for volleyball matches under the moderate President Mohammad Khatami, but was reinstated in 2005.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from chunk 1, including the lifting of the ban on women attending sports events, the upcoming implementation date, and the context of the ban's history. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "The ban on women attending sports events in Iran is set to be lifted for some indoor events, according to a top Iranian sports official. Deputy Sports Minister Abdolhamid Ahmadi announced the plan, which will come into effect in the next year, stating that \"women and families\" will be allowed to enter sports stadiums. However, it is unclear which specific games women will be able to attend. The ban on women attending men's sports events was imposed after the Islamic Revolution in 1979. The restrictions have faced criticism from international sports officials, including FIFA President Sepp Blatter.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including the lifting of the ban for some indoor events, the announcement by Deputy Sports Minister Abdolhamid Ahmadi, and the historical context of the ban. The summary covers all requested aspects without any contradictions or omissions.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "Iran is planning to lift its ban on women attending sports stadiums for some events. The ban has been in place since the Islamic Revolution in 1979 and has only been lifted briefly during the rule of moderate President Mohammad Khatami. Women will only be allowed to attend indoor sports events, and the restrictions won't change for all matches. The lifting of the ban comes under pressure from international sports officials, including FIFA President Sepp Blatter, who called on Iran to end its \"intolerable\" ban on women attending soccer matches. Iran was in the running to host the 2019 Asian Cup, but was ultimately awarded the tournament to the United Arab Emirates. The ban on women attending matches was widely seen as a major impediment to Iran's chances of securing the event. The ban on women attending matches has been widely criticized by human rights organizations and international leaders.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from chunk 1, including the lifting of the ban for some events, the reason behind the ban, and the pressure from international sports officials. It covers all aspects requested in the question without any omissions or contradictions.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "In an effort to improve Iran's chances of hosting future international sports events, the country's deputy sports minister announced plans to lift the ban on women attending men's sports events. However, it is unclear which specific games women will be allowed to attend. The ban was implemented after the 1979 Islamic Revolution due to concerns about mixed crowds being un-Islamic. International sports officials have criticized the ban, and Iran faced pressure to end it during their bid to host the 2019 Asian Cup soccer tournament.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the main points of the retrieved chunk, including the announcement to lift the ban on women attending men's sports events, the reason for the ban (concerns about mixed crowds being un-Islamic), and the pressure from international sports officials. The summary covers all requested aspects without any omissions or contradictions.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "Iran may lift its decades-old ban on women attending men's sports events. Deputy Sports Minister Abdolhamid Ahmadi announced a plan to allow \"women and families\" to enter sports stadiums within the next year. The exact games that will be included are unclear, but indoor sports events may be exempt from the ban. The move comes under pressure from international sports officials and human rights activists.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the main points of the retrieved chunk, including the potential lifting of the ban on women attending men's sports events, the announcement by Deputy Sports Minister Abdolhamid Ahmadi, and the uncertainty regarding which specific games will be included. The information is consistent with the expected answer.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 98 words:",
+    "generated": "Iran is planning to lift its ban on women attending men's sports events, starting with indoor sports, according to Deputy Sports Minister Abdolhamid Ahmadi. The ban has been in place since the 1979 Islamic Revolution, with few exceptions. International sports officials, including FIFA President Sepp Blatter, have pressured Iran to end the ban, which was seen as a major obstacle to the country hosting the 2019 Asian Cup. The issue gained attention during the recent Asian Cup in Australia, where Iranian women watched their team play without restriction.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including the planned lifting of the ban on women attending men's sports events, starting with indoor sports. It also correctly mentions the historical context and international pressure without adding any unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "Survival stories at sea are not just for Hollywood, they happen in real life too, and they are usually incredible tales of human endurance, ingenuity, resourcefulness, and often, luck. For example, Louis Jordan set off on his 35-foot sailboat from South Carolina in late January, and was found 200 miles off the North Carolina coast by the Houston Express, a German-flagged container ship. He survived by rationing water and using laundry to trap and scoop up fish. Jose Salvador Alvarenga claims he survived a year adrift in the Pacific Ocean by eating raw birds, sea turtles and drinking rainwater, and when it wasn't available, his own urine. Ron Ingraham, a fisherman from Hawaii, survived 12 days at sea after his 25-foot sailboat was hit by a storm, surviving on what he could catch from the sea. Adrian Vasquez, 18, was adrift for 26 days, after the engine of his small boat died. He survived by eating raw fish and drinking rainwater. Hiromitsu Shinkawa survived the 2011 tsunami in Japan by clinging to the roof of his house, which was swept nine miles out to sea. He was eventually spotted waving a self-made red flag.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key survival stories from the retrieved chunks, including Louis Jordan, Jose Salvador Alvarenga, Ron Ingraham, Adrian Vasquez, and Hiromitsu Shinkawa. Each story is supported by relevant details from the chunks.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The news article discusses several incredible stories of individuals who were stranded at sea for extended periods of time and managed to survive against all odds. These stories resemble the plot of movies like \"All Is Lost\" and \"Life of Pi,\" but they are real-life accounts of survival.\n\nOne of the stories is about Louis Jordan, who set off on his sailboat in late January from South Carolina. His boat capsized, and he suffered injuries, but he managed to survive by rationing water and catching fish. After being stranded for several weeks, he was rescued by crew members on a German-flagged container ship.\n\nAnother story is about Jose Salvador Alvarenga, who disappeared after setting off from Mexico's Pacific coast in late 2012. He survived over a year adrift in the Pacific Ocean, drinking rainwater and eating sea turtles. He eventually arrived at a remote atoll in the Marshall Islands and was rescued.\n\nThe article also mentions Ron Ingraham, a fisherman from Hawaii, who was stranded at sea for 12 days after his sailboat was damaged in bad weather. He was eventually found weak and dehydrated but alive.\n\nAdditionally, the article discusses Adrian Vasquez, who was stranded at sea for 26 days after his boat's engine died. His two companions died during the ordeal, and he survived by eating raw fish and drinking rainwater. He was rescued by fishermen near the Galapagos Islands.\n\nLastly, the article mentions Hiromitsu Shinkawa, who survived the devastating tsunami that struck Japan in 2011. He was swept away by the tsunami but managed to hold onto the roof of a floating house. He was eventually rescued by a Japanese Maritime Self-Defense Force destroyer.\n\nThese stories highlight the incredible resilience and resourcefulness of individuals who find themselves in life-threatening situations at sea. Despite the challenges and hardships they face, these survivors manage to overcome adversity and make it back to land.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from the retrieved chunks, including the survival stories of Louis Jordan, Jose Salvador Alvarenga, Ron Ingraham, Adrian Vasquez, and Hiromitsu Shinkawa. Each specific claim in the summary is supported by the information provided in the chunks.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "There are numerous stories of people surviving alone in the ocean for extended periods. One such story is that of Jose Salvador Alvarenga, a Mexican fisherman who spent over a year adrift in the Pacific Ocean before being rescued. Another story is that of Ron Ingraham, a Hawaiian fisherman who was stranded at sea for 12 days before being rescued. These stories highlight the incredible human spirit and the determination to survive against all odds. They also serve as a reminder of the dangers and unpredictability of life at sea.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from the retrieved chunks, including examples of individuals surviving at sea for extended periods and the challenges they faced. The information is directly supported by the provided chunks.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "There have been several instances of individuals surviving at sea for extended periods of time, often with limited resources and without the aid of technology. These stories are often referred to as \"miracles\" and are testaments to the resilience and determination of the human spirit. Here are a few recent examples:\n\n* Louis Jordan, a 35-year-old sailor from South Carolina, was stranded at sea for five days after his boat capsized during a voyage in the Gulf Stream. He survived by rationing water, trapping and scooping up fish with his laundry, and rigging a makeshift mast and sail. He was eventually spotted by crew members on a German-flagged container ship and reunited with his father.\n* Jose Salvador Alvarenga, a Mexican fisherman, was lost at sea for over a year after his boat drifted off course during a trip from Mexico's Pacific coast. He survived by drinking rainwater and eating raw birds, as well as using his fishing net to catch sea turtles. He was found on a remote atoll in the Marshall Islands by a passing boat and told CNN that his faith in God helped him survive.\n* Ron Ingraham, a 67-year-old fisherman from Hawaii, was stranded at sea for 12 days after his boat was damaged in bad weather. He used a rope to pull himself back on board after a huge wave struck his vessel, but was unable to contact authorities. He was eventually picked up by a Coast Guard vessel and returned to shore weak, hungry, and dehydrated.\n* Adrian Vasquez, an 18-year-old Panamanian boy, was stranded at sea for 26 days after his boat's engine died during a fishing trip. He survived by eating raw fish and drinking rainwater, and was eventually spotted by fishermen north of the Galapagos Islands.\n* Hiromitsu Shinkawa, a 60-year-old man from Japan, survived for two days after a tsunami swept him away from his home during a massive earthquake in 2011. He was found floating in the ocean, barely visible among the debris, and was rescued by crew members on",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from the retrieved chunks, including examples of individuals surviving at sea for extended periods and details about their survival methods. The information is directly supported by the chunks without any new unsupported claims.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "There have been several instances of individuals surviving being stranded at sea for extended periods of time, some for weeks or even months. These survivors have relied on ingenuity, resourcefulness, and luck to stay alive, often facing extreme challenges such as hunger, thirst, and exposure to the elements. Examples include Louis Jordan, who was rescued after his sailboat capsized and he was adrift for 20 days, and Jose Salvador Alvarenga, who survived a 13-month ordeal at sea after his fishing boat was blown off course. Another survivor, Ron Ingraham, was rescued after 12 days at sea after his sailboat was damaged in a storm, and an 18-year-old boy named Adrian Vasquez survived 26 days adrift in the Pacific Ocean after his fishing boat's engine died. These stories highlight the human spirit and the will to survive, even in the face of incredible adversity.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from the retrieved chunks, including examples of individuals surviving at sea for extended periods and the challenges they faced. The information is directly supported by the chunks without any new or unsupported claims.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "There have been several instances of people surviving for extended periods of time at sea, often against incredible odds. In one case, a man named Louis Jordan was sailing alone when his boat capsized and he was left stranded in the middle of the ocean. He managed to survive for 66 days by using a makeshift mast and sail to catch fish and collect rainwater. Another man, Jose Salvador Alvarenga, was stranded at sea for 438 days after his fishing boat was blown off course and he was unable to communicate with anyone. He survived by eating raw birds, drinking rainwater, and eventually making his way to a remote island. Similarly, Ron Ingraham was stranded at sea for 12 days during a fishing trip, and Adrian Vasquez survived for 26 days at sea after his boat's engine died and he was left drifting in the Pacific Ocean. Finally, Hiromitsu Shinkawa was able to survive a tsunami that hit Japan in 2011 by clinging to the roof of his home and was eventually rescued after being spotted waving a red flag while floating on a pile of debris. These incredible stories of survival against the odds are a testament to the human spirit and the will to live in the face of adversity.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from the retrieved chunks, including multiple instances of people surviving at sea for extended periods. The details about Louis Jordan, Jose Salvador Alvarenga, Ron Ingraham, Adrian Vasquez, and Hiromitsu Shinkawa are all supported by the provided information.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "Police in Malegaon, India, have asked residents to photograph their cattle and provide their unique features, such as age and length of tail, to enforce a recent state-wide ban on the sale and consumption of beef. Over 100 owners have complied so far, with more lining up at police stations. \"We are creating a database,\" said Mahesh Sawai, Deputy Superintendent of Malegaon Police. \"If we get an information of a cow slaughter, we can quickly go to the resident's place and check whether it is there or not\". This ruling followed a recent case of cow slaughter in Malegaon.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the police requirement for cattle owners to photograph their animals and provide unique features. It also mentions that over 100 owners have complied so far, which is directly supported by the chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "Police in the Indian city of Malegaon, Maharashtra, are requiring residents to submit 'mugshot' photos of their cattle and provide information about their unique features, following a state-wide ban on beef. The database is aimed at solving cow slaughter cases and enforcing the law. Over 100 owners have complied with the order so far. The ban includes the killing of bulls and bullocks, with a five-year prison sentence for the consumption or sale of beef. Beef traders protested the decision with a month-long strike, and now plan to file a case in the state's high court. Other Indian states are also tightening laws on cow slaughter.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the requirement for cattle photos, the ban on beef and penalties, compliance by owners, and reactions from traders. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "Police in the Indian city of Malegaon are requiring identity cards for cows due to a state-wide ban on the sale and consumption of beef. Residents must provide a mugshot and information about their cow's unique features. The ruling came in the wake of a recent case of cow slaughter and has been praised by some as an effective way to enforce the law. However, beef traders and red meat lovers are not happy with the decision and have filed a case in the state's high court. Other Indian states have also tightened their laws on cow slaughter, with Haryana implementing a maximum punishment of 10 years in prison.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the requirement for identity cards for cows, the reason behind it (state-wide ban on beef), and the reactions of beef traders and red meat lovers. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "In the Indian city of Malegaon, police are requiring residents to provide identification cards for their cattle in response to a state-wide ban on beef consumption. Residents must provide photographs of their animals and detailed information about their unique features. The police believe this will help them solve cow slaughter cases and enforce the law. Over 100 owners have complied with the order so far, and more are lining up to have their livestock photographed. The move has sparked controversy, with some calling it an invasion of privacy and others arguing that it is necessary to protect cows, which are considered holy in the majority Hindu population.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the requirement for cattle identification cards, the reason behind it (enforcing a ban on beef consumption), and the compliance by residents. It also mentions the controversy surrounding the measure without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "In Malegaon, India, police require identity cards for cattle after a state-wide ban on beef sales and consumption. Owners must provide photos and details of their cows, and the database aims to help solve cow slaughter cases. Over 100 owners have complied, but beef traders have responded with a month-long strike and plan to challenge the decision in court. The move is part of a broader effort to tighten cow slaughter laws in India, with Haryana implementing the toughest penalties and the home minister promising a country-wide law.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the requirement for cattle identity cards in Malegaon, the purpose of creating a database to solve cow slaughter cases, and the compliance by owners. It also mentions the response from beef traders and the broader context of tightening cow slaughter laws in India.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 97 words:",
+    "generated": "In Malegaon, India, police are requiring cattle owners to provide mugshots and descriptions of their animals to create a database to help enforce a new ban on beef sales and consumption. Over 100 owners have complied so far. The move comes after a recent cow slaughter case and is part of a larger effort to protect cows, which are considered holy in the majority Hindu population. Beef traders have reacted strongly, calling a month-long strike, and some have vowed to challenge the law in court.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the requirement for cattle owners to provide mugshots and descriptions of their animals, the context of a recent cow slaughter case, and the broader effort to protect cows. The information is faithful and complete as per the expected answer.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "Kevone Charleston, the suspect in 32 commercial robberies dating back to November 2013, was shot and arrested by the FBI in Forsyth County, Georgia. The FBI had been following Charleston when he pulled into a CVS pharmacy. Charleston attempted to flee when confronted by agents, ramming several FBI vehicles in the process. He was stopped and shot approximately 75 yards from the pharmacy; his injuries are not life-threatening. Two FBI agents were injured in the pursuit and subsequent crash, but have since been released from the hospital. The FBI had already identified Charleston as a priority for its violent crimes and major offender squad.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from Chunk 1, including Charleston's history of robberies, his attempt to flee and ram FBI vehicles, being stopped and shot, and the injuries sustained by two agents. The information is faithful and complete as per the expected answer.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "In a dramatic scene resembling a cop show, an armed robbery suspect was shot and captured by the FBI in Georgia. The suspect, 36-year-old Kevone Charleston, was being followed by agents and task force officers when he pulled into a CVS pharmacy. Charleston, who is suspected of involvement in 32 commercial robberies since 2013, parked his car nearby and pretended to have car trouble before heading towards the store. When confronted by agents, he ran and got into his car, leading to a chase. During the pursuit, several FBI vehicles were rammed or hit by Charleston's car, resulting in injuries to two agents. Charleston was eventually stopped and shot by agents, but his injuries are not life threatening. The agents were treated at a hospital and released. The investigation into Charleston's previous robberies was already ongoing and considered a priority for the FBI.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from Chunk 1, including the suspect's name, his involvement in previous robberies, the chase and confrontation with agents, and the outcome. The information is faithful to the retrieved chunk without adding unsupported facts.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "An FBI agent and a task force officer were injured in a chase involving an armed robbery suspect named Kevone Charleston in Forsyth County, Georgia. The suspect is believed to be responsible for 32 commercial robberies dating back to November 2013, according to FBI officials. Charleston led authorities on a high-speed pursuit, which resulted in the injury of two agents and the shooting of the suspect. The suspect's injuries are not life-threatening, and he is now in custody.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from Chunk 1, including the suspect's name (Kevone Charleston), his involvement in 32 commercial robberies, the chase leading to injuries of two agents and the shooting of the suspect, and that the suspect's injuries are not life-threatening. The information is faithful and correct without any omissions or contradictions.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "Here is a summary of the article in 108 words:\n\nFBI agents and task force officers injured two suspects during a high-speed chase in Georgia after the suspect, Kevone Charleston, tried to rob a CVS pharmacy. Charleston, suspected of committing 32 commercial robberies since 2013, was shot and injured during the confrontation. Two FBI agents were also injured in the crash, but their injuries are not life-threatening. The suspect is currently in custody, and the FBI is investigating the incident as a conclusion to an intense and lengthy investigation.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key events and details from Chunk 1, including the suspect's name (Kevone Charleston), his criminal history, the confrontation at the CVS pharmacy, injuries to FBI agents, and the suspect's current status. All specific claims are supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "FBI agents and task force officers injured two people while apprehending an armed robbery suspect in Forsyth County, Georgia. Kevone Charleston, 36, is accused of committing 32 commercial robberies since November 2013. Agents followed Charleston as he entered a CVS parking lot, and he attempted to flee, ramming into several government vehicles before being shot and taken into custody. Two agents were injured in the pursuit but have been released from the hospital. Charleston's injuries are not life-threatening.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from Chunk 1, including the suspect's name (Kevone Charleston), his age (36), the number of previous robberies (32), and the sequence of events leading to his capture. The information is faithful and correct without any hallucinations or omissions.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 108 words:",
+    "generated": "FBI agents and task force officers arrested 36-year-old Kevone Charleston, a suspect in 32 commercial robberies, after a high-speed chase and shootout in Forsyth County, Georgia. Two agents were injured in the crash, but their injuries are not life-threatening. Charleston was shot and wounded during the arrest, but his injuries are also not life-threatening. The FBI had been investigating Charleston for months, and the arrest marks the conclusion of an intensive and lengthy investigation.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from Chunk 1, including Charleston's age, number of suspected robberies, location and timing of the incident, involvement of FBI agents and task force officers, the chase and shootout, injuries to agents, and Charleston's condition. All claims are directly supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "In November 2015, Rurik Jutting, a former trader at Bank of America Merrill Lynch, was charged with the murder of two Indonesian women in Hong Kong, in a case that shocked the city. The two victims were found in Jutting's apartment in Wan Chai, a residential area also known for its late-night bars. One woman, later identified as 29-year-old Seneng Mujiasih, was found lying on the floor with cuts to her neck and buttocks. The body of the second woman, 25-year-old Sumarti Ningsih, was found hidden inside a suitcase on the balcony, allegedly killed five days earlier. Both women were in Hong Kong as domestic workers, Mujiasih had overstayed her visa and Ningsih was due to fly back to Jakarta the day after her body was found. Jutting reportedly called the police himself. A court hearing to determine whether there was enough evidence to proceed to trial was adjourned until May and Jutting was found psychologically fit to enter a plea. The trial is pending analysis of over 200 pieces of forensic and DNA evidence.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from chunk 1, including the date of the incident (November 2015), the names and ages of the victims (Seneng Mujiasih and Sumarti Ningsih), their roles as domestic workers, Jutting's background, and the court proceedings. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "In November 2014, a gruesome crime shocked Hong Kong when two women were found dead in an upmarket apartment. The alleged attacker, 29-year-old Briton Rurik Jutting, was charged with two counts of murder. The victims were identified as 29-year-old Seneng Mujiasih and 25-year-old Sumarti Ningsih. Ningsih, a mother from Indonesia, had been working in Hong Kong as a domestic helper. Mujiasih, also from Indonesia, had been working as a domestic worker but had overstayed her visa. The bodies were discovered by police after Jutting called them to the apartment. Jutting, a former banker, lived in the apartment where the murders took place. He was detained at the scene and a knife was seized during a search. Jutting had previously worked at Bank of America Merrill Lynch in Hong Kong and had studied at the University of Cambridge. The court hearing to determine whether there was enough evidence to proceed to trial was adjourned until May to allow for forensic and DNA evidence to be analyzed.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from chunk 1, including the date of the incident (November 2014), the location (upmarket apartment in Wan Chai), the victims' names and backgrounds, Jutting's identity and background, and the court proceedings. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "Two Indonesian women, Seneng Mujiasih and Sumarti Ningsih, were brutally murdered in an upmarket apartment in Hong Kong's Wan Chai neighborhood. The victims were found with cuts to their necks and other parts of their bodies. The alleged killer is Rurik Jutting, a 29-year-old British banker who once worked at the Bank of America Merrill Lynch. Jutting is accused of calling the police to report the murders and hiding one of the bodies inside a suitcase on the balcony. The court hearing to determine if there is enough evidence to proceed to trial was adjourned until May. Jutting was previously employed at the Bank of America Merrill Lynch and studied history and law at the University of Cambridge. The victims' families have called for justice and for Jutting to be executed.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key facts from chunk 1, including the victims' names (Seneng Mujiasih and Sumarti Ningsih), their nationalities (Indonesian), the location of the crime (upmarket apartment in Hong Kong's Wan Chai neighborhood), the alleged killer (Rurik Jutting), his background (29-year-old British banker who worked at Bank of America Merrill Lynch), and the court adjournment. The answer is faithful, correct, and complete as per the provided chunks.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "On November 1, 2020, Hong Kong police responded to a call at an upscale apartment in Wan Chai, where they discovered the bodies of two women, aged 29 and 25, with signs of trauma. The suspect, 29-year-old Rurik Jutting, a former banker, was arrested at the scene and charged with two counts of murder. The victims, identified as Seneng Mujiasih and Sumarti Ningsih, were domestic workers from Indonesia. Jutting allegedly lived in the apartment and called the police to report a disturbance. The case has sparked outrage and sadness among the community, with many calling for justice for the victims. The trial is currently adjourned until May while forensic evidence is analyzed.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key facts from chunk 1, including the date of the incident, the location (Wan Chai), the number and ages of the victims, their roles as domestic workers, the suspect's background, and the current status of the case. The information is consistent with the expected answer.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "In November, Hong Kong police found two women dead in an upscale apartment, allegedly killed by 29-year-old British banker Rurik Jutting. The victims were a 25-year-old Indonesian woman and a 29-year-old woman from Indonesia. Jutting was charged with two counts of murder. The victims were reportedly found with cuts to their necks and buttocks, and one was stuffed inside a suitcase on the balcony. Jutting had lived in the apartment and worked as a trader at Bank of America Merrill Lynch. Police found a knife and other evidence during a search of the premises. The case has shocked the city and raised questions about the treatment of foreign domestic workers in Hong Kong.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key facts from chunk 1, including the date and location of the incident, the victims' nationalities and ages, Jutting's occupation and alleged actions, and the outcome of the case. The summary is faithful to the information provided in the chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 173 words:",
+    "generated": "In November, a former banker named Rurik Jutting was charged with two counts of murder after police discovered two women's bodies in his upscale Hong Kong apartment. One victim, Seneng Mujiasih, was found on the floor with cuts to her neck and buttocks, while the other, Sumarti Ningsih, was found stuffed inside a suitcase on the balcony. Ningsih, a 25-year-old mother from Indonesia, had been visiting Hong Kong as a tourist and was due to fly back to Jakarta the day after her body was found. Mujiasih, also from Indonesia, had recently worked as a domestic worker in Hong Kong but had overstayed her visa. Jutting, a 29-year-old British citizen, was detained at the scene and later charged with two counts of murder. His trial was adjourned until May to allow for the analysis of over 200 pieces of forensic and DNA evidence.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key details from chunk 1, including the identity of Rurik Jutting, the discovery of two victims in his apartment, their locations and conditions, and the adjournment of his trial. The information is faithful to the retrieved chunks without adding unsupported facts.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "An explosion at a controversial chemical plant in Zhangzhou city, China, has injured six people and sparked a large fire. The plant produces paraxylene (PX), a reportedly carcinogenic chemical. The blast, which occurred at an oil storage facility, followed an oil leak. The fire is now under control, and five of the six injured people have been hospitalised for treatment.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key information from Chunk 1, including the location of the incident (Zhangzhou city), the nature of the explosion and fire, the number of injured people, and the production of paraxylene at the plant. The summary is faithful to the retrieved chunk without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "An explosion at a chemical plant in China's Fujian province injured six people and caused a large fire. The plant produces a potentially carcinogenic chemical called paraxylene. The explosion occurred at an oil storage facility after an oil leak, but no toxic chemical spill has been reported. The fire has been brought under control, and those injured have been sent to the hospital. The plant had previously faced backlash and protests due to pollution concerns.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including the location of the incident, the number and nature of injuries, the cause of the explosion, the control of the fire, and the historical context of protests against the plant. All specific claims are supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "An explosion at a chemical plant in China's southeastern Fujian province caused a fire and injured six people. The plant produces a reportedly carcinogenic chemical used in the production of polyester films and fabrics. The blast occurred after an oil leak and residents living nearby posted photos of the fire on social media. The plant has a history of explosions, though there were no previous reports of toxic leaks or casualties. Demonstrations against the construction of PX plants have sparked protests in several cities in recent years. The Zhangzhou plant was originally slated for Xiamen but was relocated due to pollution concerns.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points from Chunk 1, including the location of the incident, the number and nature of injuries, the cause of the explosion, the plant's production, and its history. The summary is faithful to the information provided in the chunk without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "Six people were injured in an explosion at a chemical plant in China's Fujian province, sparking a large fire. The plant produces paraxylene, a potentially carcinogenic chemical, and has been the site of previous protests over pollution concerns. The fire is now under control, but residents are concerned about the potential health impacts.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the number of injured people, the cause and location of the explosion, the production of paraxylene, previous protests over pollution concerns, and the current status of the fire. The information is faithful to the retrieved chunk without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "An explosion at a chemical plant in China's Fujian province injured 5 people and sparked a large fire. The plant produces paraxylene, a potentially carcinogenic chemical. The blast occurred after an oil leak and was extinguished with over 600 firefighters. Residents nearby reported hearing the explosion and feeling tremors. This is the second explosion at the plant in 6 years.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key information from Chunk 1, including the location of the incident (Fujian province), the number of injured people (5), the cause of the explosion (oil leak), and the response to the fire (600 firefighters). It also correctly summarizes that this is the second explosion at the plant in six years. The information provided aligns with the expected answer without any unsupported claims.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 63 words:",
+    "generated": "Six people were injured after an explosion at a controversial chemical plant in China's Fujian province sparked a large fire. The plant produces paraxylene, a potentially carcinogenic chemical. The explosion was caused by an oil leak and resulted in broken glass injuring five people. Over 600 firefighters were deployed to contain the blaze, which is now under control. The plant has faced opposition from locals due to pollution concerns.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key information from Chunk 1, including the number of injured people, the cause of the explosion, the type of chemical plant, and the current status of the fire. It also mentions the historical context of local opposition to such plants.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The final season of the TV series \"Mad Men\", about a 1960s advertising agency and its collision with changing times, begins this Sunday. The show has been part of the national fabric, though never a huge ratings hit, inspiring fashion lines, cocktails, museum exhibits, and even presidential references. The end of a TV series carries risk, the famous cut-to-black finale of \"The Sopranos\" divided fans, while \"Breaking Bad\" was praised for an almost perfect ending. The last season of Mad Men ended with the moon landing in July 1969, it's reasonable to assume the new season will pick up soon afterward. The show is generally about disintegration, reflective of the '60s themselves. Last season saw plenty of intra-office turmoil, thanks to the ill-fitting merger between Sterling Cooper and former rival Cutler Gleason and Chaough. The agency survived, but is now without Bert Cooper (Robert Morse) and under the ownership of (real-life) Madison Avenue titan McCann Erickson. It's likely that a number of longtime characters will look for an exit.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately summarizes the key points of the expected answer, including the start of the final season, the show's cultural impact, and the potential plot developments. The information is directly supported by Chunk [1].",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The popular TV series \"Mad Men\" is coming to an end after eight years. The show, set in the 1960s, has become a cultural phenomenon, inspiring fashion lines, cocktails, museum exhibits, and even presidential references. The show's creator, Matthew Weiner, has been tight-lipped about the final season, but it is expected to pick up shortly after the moon landing in July 1969. The show has always been about disintegration, reflecting the changing times of the 1960s. With the old orders falling apart, the characters navigate through events like the Manson murders, Woodstock, and the Vietnam War protests. The agency itself has gone through turmoil, with a merger and change in ownership. Some longtime characters, like Ken Cosgrove, Harry Crane, and possibly Joan Harris, are expected to leave. Roger Sterling may also have a sudden and shocking departure due to his health issues and reckless behavior. On the other hand, Peggy Olson's star continues to rise, and she may leave the agency to start her own. Don Draper's ex-wife, Betty, is struggling to find herself, and their daughter Sally is starting to rebel. The final season is expected to be set in April 1970, with Richard Nixon signing legislation banning cigarette ads on radio and television, reminiscent of the Lucky Strike campaign that started the series. Don Draper, as always, remains a complex and enigmatic character, unable to accept his past and alone.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the end of 'Mad Men', its cultural impact, the expected setting for the final season, and the characters' situations. The information is directly supported by the retrieved chunks without any unfaithful additions or omissions.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The popular TV show \"Mad Men\" is coming to an end after seven seasons. The show, which takes place in the 1960s, follows a group of advertising executives and their personal lives during that time period. The end of the show has been anticipated by fans for several months, and many are eagerly awaiting the final episode. The show has had a significant impact on popular culture, with stores creating fashion lines inspired by the show and even a \"Mad Men\" presidential reference. The finale of the show is expected to take place on Sunday, with many viewers tuning in to see how the story wraps up.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the main points of the expected answer, including the end of 'Mad Men', its cultural impact, and the anticipation for the final episode. The information is directly supported by Chunk [1].",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The final season of the popular TV series \"Mad Men\" premieres on April 1st, marking the end of an era. Set in the 1960s, the show follows the lives of employees at a fictional advertising agency in New York City. The last episode ended with the moon landing in July 1969, and fans are eagerly anticipating what will happen next. The show's creator, Matthew Weiner, has remained tight-lipped about the finale, but based on previous seasons, it is likely that the show will continue to explore themes of disintegration and change. Characters such as Don Draper, the creative director played by Jon Hamm, and Peggy Olson, an up-and-coming advertising executive played by Elisabeth Moss, are expected to play a significant role in the final season. The show is known for its accurate depiction of the cultural and social changes of the 1960s, including the rise of feminism, the civil rights movement, and the drug culture. As the show comes to a close, fans are speculating about the fate of the characters and the future of the advertising industry.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points about the final season of 'Mad Men', including its premiere date, setting, and themes. It also correctly mentions specific characters like Don Draper and Peggy Olson without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 1
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The final season of the critically acclaimed drama series \"Mad Men\" premieres on Sunday, marking the end of an era for the show set in the 1960s. The show, which has become a part of the national fabric, follows the lives of the employees of a fictional advertising agency and their personal struggles as they navigate the tumultuous decade. The finale is expected to wrap up loose ends and provide closure for the characters, with speculation that the show may tackle events such as the Manson murders, Woodstock, and the Vietnam War moratorium demonstrations. Creator Matthew Weiner has remained tight-lipped about the finale, leaving fans guessing about what will happen to the characters they have come to know and love.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the main points of the expected summary, including the premiere date, the show's significance, and the speculation about the finale. The information is directly supported by Chunk [1].",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 200 words:",
+    "generated": "The final season of the popular TV series \"Mad Men\" premieres on Sunday, and fans are eager to see how the show will conclude. The period drama, set in the 1960s, has become a cultural phenomenon and a symbol of the era. The show's creator, Matthew Weiner, has been tight-lipped about the finale, but speculation suggests that the new season will pick up where the previous one left off, in the latter half of 1969. The show's characters have evolved over the years, and fans expect that the final season will provide closure for the characters they have come to know and love. Don Draper, the show's protagonist, is expected to continue to struggle with his personal demons, while Peggy Olson's star is expected to continue to rise. Fans also speculate that the show may address real-life events such as the Manson murders, Woodstock, and the Vietnam War moratorium demonstrations. Ultimately, fans are prepared for a poignant and thought-provoking conclusion to the beloved series.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key points from Chunk 1, including the premiere of the final season, the cultural significance of 'Mad Men', and the expected closure for characters. The information is faithful to the retrieved chunks without adding unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "On a recent episode of \"The Price Is Right\" game show, model Manuela Arbelaez accidentally revealed the correct answer to a guessing game, awarding a contestant a new car.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key facts from chunk [1], including the show, the incident involving Manuela Arbelaez revealing the correct answer, and the result of awarding a new car to a contestant. It does not introduce any unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "Model Manuela Arbelaez accidentally revealed the correct answer to a guessing game on \"The Price Is Right,\" giving away a brand-new car. Host Drew Carey found it amusing.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key facts from chunk 1, including Manuela Arbelaez revealing the correct answer on 'The Price Is Right,' giving away a new car, and Drew Carey finding it amusing. The summary is faithful to the information provided in the chunks without adding any unsupported details.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "\"The Price Is Right\" contestant Manuela Arbelaez accidentally reveals the correct answer to a guessing game for a new Hyundai Sonata, resulting in her winning the car.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer is faithful and complete, as it accurately summarizes the key points from chunk 1 without adding any unsupported information. The main facts—Manuela Arbelaez accidentally revealing the correct answer for a Hyundai Sonata, resulting in her winning the car—are all supported by the retrieved chunk.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "Model Manuela Arbelaez accidentally revealed the correct answer on \"The Price is Right,\" leading to hilarious moment as host Drew Carey couldn't stop laughing.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key events and facts from chunk 1, including Manuela Arbelaez's accidental reveal, Drew Carey's reaction, and the context of 'The Price Is Right'. It does not introduce any unsupported details.",
+    "label": {
+      "evident_conflict": 0,
+      "baseless_info": 0
+    },
+    "human": "FAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "On The Price is Right, model Manuela Arbelaez accidentally gave away a car to a contestant, causing host Drew Carey to laugh and the audience to gasp.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key events and facts from chunk 1, including Manuela Arbelaez accidentally revealing the correct answer to a guessing game for a new Hyundai Sonata, Drew Carey's reaction, and the overall outcome. The summary is faithful to the information provided in the chunks without adding any unsupported details.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  },
+  {
+    "question": "Summarize the following news within 25 words:",
+    "generated": "Model Manuela Arbelaez accidentally reveals correct answer on \"The Price is Right,\" giving away a new car, causing laughter and embarrassment.",
+    "verdict": "healthy",
+    "faithful": true,
+    "rationale": "The generated answer accurately captures the key events and emotions described in chunk [1], including Manuela Arbelaez's accidental reveal, the laughter it caused, and her embarrassment. It also correctly summarizes that a new car was involved without contradicting or adding unsupported details.",
+    "label": {
+      "evident_conflict": 1,
+      "baseless_info": 0
+    },
+    "human": "UNFAITHFUL",
+    "pred": "FAITHFUL"
+  }
+]
