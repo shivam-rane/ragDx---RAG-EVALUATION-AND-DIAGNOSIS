@@ -110,3 +110,33 @@ controlled** — both the judge *and* the engine version differ between the two
 rows. Re-running gpt-oss-120b on the current engine makes it a clean
 "only the judge differs" comparison and refreshes the headline. **Requires API
 access** (no local model is strong enough to be the judge — see the 7b result).
+
+### One-step refresh (gated on an API key)
+
+`benchmark/run_120b.py` re-scores the **same cached 60 traces** on the current
+engine with a hosted gpt-oss-120b judge — only the judge changes, so it's a
+controlled comparison. It runs **only when `RAGDX_BENCH_API_KEY` is set**; with
+no key it prints an error and exits (code 2) without touching the local model,
+and it refuses (code 3) if the resolved endpoint looks local. It never silently
+falls back to qwen2.5:7b.
+
+```powershell
+# PowerShell
+$env:RAGDX_BENCH_API_KEY = "sk-or-..."        # OpenRouter key
+.venv\Scripts\python.exe benchmark\run_120b.py
+```
+
+```bash
+# bash
+RAGDX_BENCH_API_KEY=sk-or-... .venv/bin/python benchmark/run_120b.py
+```
+
+Defaults (override via env): `RAGDX_BENCH_BASE_URL=https://openrouter.ai/api/v1`,
+`RAGDX_BENCH_MODEL=openai/gpt-oss-120b`, `RAGDX_BENCH_N=60`. It writes
+`benchmark/metrics_120b_current_engine.json` (+ `scored_…`) and prints a
+`METRICS_JSON {...}` line. Note: OpenRouter's free tier (`:free` model ids) caps
+~50 requests/day, so for n=60 use a paid model id or set `RAGDX_BENCH_N=50`.
+
+After it runs, update the benchmark page with the new numbers — the headline
+metrics/confusion matrix and the gpt-oss-120b row in "judge model matters" — and
+drop the "prior engine" tag, since both rows are then the current engine.
