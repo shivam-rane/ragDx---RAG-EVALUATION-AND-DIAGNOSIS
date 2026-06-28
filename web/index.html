@@ -273,7 +273,7 @@
             <div class="bench-fact"><dt>source</dt><dd>wandb/RAGTruth-processed</dd></div>
             <div class="bench-fact"><dt>scoring mode</dt><dd>faithfulness</dd></div>
             <div class="bench-fact"><dt>gold answer</dt><dd>none — grounding only</dd></div>
-            <div class="bench-fact"><dt>judge model</dt><dd>gpt-oss-120b</dd></div>
+            <div class="bench-fact"><dt>judge model</dt><dd>gpt-oss-120b (prior engine)</dd></div>
             <div class="bench-fact"><dt>sample</dt><dd>60 traces</dd></div>
           </dl>
         </div>
@@ -317,7 +317,10 @@
         <div class="eyebrow">JUDGE MODEL MATTERS</div>
         <p class="bench-panel-lead">ragdx localizes <em>where</em> a RAG answer breaks; the faithfulness
           call itself is made by whatever judge model you point it at — so the numbers above are only as
-          sharp as that judge. Same 60 RAGTruth traces, same 17 hallucinations, only the judge changes:</p>
+          sharp as that judge. The two rows below are <strong>not a controlled comparison</strong>: the
+          120b figure is from an earlier engine version (before the abstention-routing fix) and the 7b
+          figure is the current engine, so both the judge and the engine differ. They still bracket the
+          range and show the judge dominates:</p>
         <table class="judge-table">
           <thead>
             <tr>
@@ -330,14 +333,14 @@
           </thead>
           <tbody>
             <tr class="is-capable">
-              <th scope="row">gpt-oss-120b<span class="jt-tag">capable</span></th>
+              <th scope="row">gpt-oss-120b<span class="jt-tag">capable &middot; prior engine</span></th>
               <td>via API</td>
               <td class="jt-recall">0.76</td>
               <td class="jt-f1">0.70</td>
               <td>81.7%</td>
             </tr>
             <tr class="is-weak">
-              <th scope="row">qwen2.5:7b<span class="jt-tag">small &middot; local</span></th>
+              <th scope="row">qwen2.5:7b<span class="jt-tag">small &middot; local &middot; current engine</span></th>
               <td>fully local</td>
               <td class="jt-recall">0.06</td>
               <td class="jt-f1">0.11</td>

@@ -98,3 +98,15 @@ python benchmark/score.py
 
 Keep `--n` small (20–40) to respect free-model rate limits — scoring makes one
 LLM judge call per row through the normal ragdx pipeline.
+
+## TODO before publishing
+
+**Re-run the 120b benchmark on the current engine** to refresh the headline
+number and make the judge comparison controlled. The published gpt-oss-120b
+figures (81.7% agreement / 0.70 F1, confusion 36/4/7/13) predate the
+abstention-routing fix; the local qwen2.5:7b figures (73.3% / 0.11 F1) are
+post-fix. So the on-page "judge model matters" comparison is **indicative, not
+controlled** — both the judge *and* the engine version differ between the two
+rows. Re-running gpt-oss-120b on the current engine makes it a clean
+"only the judge differs" comparison and refreshes the headline. **Requires API
+access** (no local model is strong enough to be the judge — see the 7b result).
