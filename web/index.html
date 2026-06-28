@@ -224,16 +224,17 @@
       <!-- 1 · header strip -->
       <div class="bench-strip">
         <span class="bench-strip-id">RAGDX / BENCHMARK</span>
-        <span class="bench-strip-tag">PUBLISHED RESULT &middot; STATIC SNAPSHOT</span>
+        <span class="bench-strip-tag">LOCAL JUDGE qwen2.5:7b &middot; n=30 &middot; STATIC SNAPSHOT</span>
       </div>
 
       <!-- 2 · page hero -->
       <header class="bench-hero">
         <div class="bench-eyebrow">DOES THE DIAGNOSIS AGREE WITH HUMANS?</div>
         <h1 class="bench-headline" id="bench-headline">VALIDATED AGAINST<br><span class="hl-block">HUMAN LABELS</span></h1>
-        <p class="bench-lead">ragdx's verdicts were checked against <strong>RAGTruth</strong>, a
-          human-labeled hallucination dataset. Across <strong>60 traces</strong> the diagnosis agreed
-          with the human annotators <strong>81.7%</strong> of the time — measured against labels people
+        <p class="bench-lead">ragdx's verdicts — from the <strong>qwen2.5:7b</strong> judge it ships
+          with, running fully locally with no API — were checked against <strong>RAGTruth</strong>, a
+          human-labeled hallucination dataset. Across <strong>30 traces</strong> the diagnosis agreed
+          with the human annotators <strong>76.7%</strong> of the time, measured against labels people
           wrote, not against ragdx's own output.</p>
       </header>
 
@@ -241,22 +242,22 @@
       <div class="bench-metrics">
         <div class="bench-metric is-headline">
           <div class="bench-metric-label">AGREEMENT</div>
-          <div class="bench-metric-value">81.7%</div>
-          <div class="bench-metric-sub">49 / 60 traces</div>
+          <div class="bench-metric-value">76.7%</div>
+          <div class="bench-metric-sub">23 / 30 traces</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">PRECISION</div>
-          <div class="bench-metric-value">0.65</div>
+          <div class="bench-metric-value">1.00</div>
           <div class="bench-metric-sub">flagged that were real</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">RECALL</div>
-          <div class="bench-metric-value">0.76</div>
+          <div class="bench-metric-value">0.12</div>
           <div class="bench-metric-sub">real that were caught</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">F1</div>
-          <div class="bench-metric-value">0.70</div>
+          <div class="bench-metric-value">0.22</div>
           <div class="bench-metric-sub">harmonic mean</div>
         </div>
       </div>
@@ -272,7 +273,8 @@
             <div class="bench-fact"><dt>source</dt><dd>wandb/RAGTruth-processed</dd></div>
             <div class="bench-fact"><dt>scoring mode</dt><dd>faithfulness</dd></div>
             <div class="bench-fact"><dt>gold answer</dt><dd>none — grounding only</dd></div>
-            <div class="bench-fact"><dt>judge model</dt><dd>gpt-oss-120b</dd></div>
+            <div class="bench-fact"><dt>judge model</dt><dd>qwen2.5:7b (local Ollama)</dd></div>
+            <div class="bench-fact"><dt>sample</dt><dd>30 traces · no API</dd></div>
           </dl>
         </div>
 
@@ -289,13 +291,13 @@
             <tbody>
               <tr>
                 <th scope="row">pred &#10003;</th>
-                <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
-                <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
+                <td class="cm-cell cm-tn"><span class="cm-n">22</span></td>
+                <td class="cm-cell cm-fn"><span class="cm-n">7</span><span class="cm-note">missed</span></td>
               </tr>
               <tr>
                 <th scope="row">pred &#10007;</th>
-                <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
-                <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
+                <td class="cm-cell cm-fp"><span class="cm-n">0</span><span class="cm-note">FP</span></td>
+                <td class="cm-cell cm-tp"><span class="cm-n">1</span><span class="cm-note">caught</span></td>
               </tr>
             </tbody>
           </table>
@@ -304,10 +306,11 @@
 
       <!-- 5 · interpretation note -->
       <p class="bench-note">
-        <strong>ragdx runs slightly stricter than RAGTruth's annotators.</strong>
-        A manual audit found most false positives were genuine unsupported claims the dataset
-        didn't flag — so effective precision is higher. For a diagnosis tool, stricter-than-human
-        is the right bias.
+        <strong>The shipped local judge (qwen2.5:7b) trades recall for zero setup.</strong>
+        Everything it flagged was a real hallucination (precision 1.00), but it catches only a
+        fraction of them (recall 0.12, 1 of 8 here) — it runs fully locally with no API, and that is
+        the trade. A larger judge raises recall substantially. On 30 rows with just 8 hallucinations
+        this recall is a noisy lower bound, not a final figure.
       </p>
 
       <!-- 6 · reproduce -->
@@ -315,7 +318,7 @@
         <div class="eyebrow">REPRODUCE</div>
         <div class="bench-term">
           <span class="bench-term-dollar">$</span>
-          <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b</code>
+          <code>ragdx benchmark --n 30   # local qwen2.5:7b, no API</code>
         </div>
       </div>
 
