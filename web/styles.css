@@ -764,6 +764,22 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 .bench-term-dollar { font-family: var(--mono); color: var(--accent); font-weight: 700; flex: none; }
 .bench-term code { font-family: var(--mono); font-size: 13px; color: var(--text); white-space: nowrap; }
+.bench-term + .bench-term { margin-top: 8px; }
+
+/* judge-model dependency: same data, different judge */
+.bench-judge { margin: 28px 32px 0; }
+.bench-judge .eyebrow { display: block; margin-bottom: 14px; }
+.bench-judge em { font-style: normal; color: var(--text); }
+.bench-judge .bench-note { margin: 16px 0 0; }
+.judge-table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 12.5px; margin: 4px 0; }
+.judge-table th, .judge-table td { border: var(--bw) solid var(--border); padding: 11px 14px; text-align: right; }
+.judge-table thead th { color: var(--text-muted); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; background: var(--surface); }
+.judge-table thead th:first-child, .judge-table tbody th[scope="row"] { text-align: left; }
+.judge-table tbody th[scope="row"] { color: var(--text); font-weight: 700; background: var(--surface); }
+.judge-table .jt-tag { font-weight: 400; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-left: 8px; }
+.judge-table .jt-f1 { font-weight: 700; }
+.judge-table tr.is-capable .jt-recall, .judge-table tr.is-capable .jt-f1 { color: var(--accent); }
+.judge-table tr.is-weak .jt-recall, .judge-table tr.is-weak .jt-f1 { color: var(--fault-retrieval); }
 
 /* ============================================================================
    RESPONSIVE
@@ -780,7 +796,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 
   /* benchmark page */
   .bench-strip, .bench-hero { padding-left: 20px; padding-right: 20px; }
-  .bench-metrics, .bench-cols, .bench-note, .bench-repro { margin-left: 16px; margin-right: 16px; }
+  .bench-metrics, .bench-cols, .bench-note, .bench-repro, .bench-judge { margin-left: 16px; margin-right: 16px; }
+  .judge-table { font-size: 11px; }
+  .judge-table th, .judge-table td { padding: 9px 8px; }
   .bench-metrics { grid-template-columns: 1fr 1fr; }
   .bench-metric:nth-child(3) { border-left: none; }
   .bench-metric:nth-child(n+3) { border-top: var(--bw) solid var(--border); }

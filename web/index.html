@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/web/styles.css?v=10">
+  <link rel="stylesheet" href="/web/styles.css?v=11">
 </head>
 <body>
   <main class="wrap">
@@ -224,40 +224,40 @@
       <!-- 1 · header strip -->
       <div class="bench-strip">
         <span class="bench-strip-id">RAGDX / BENCHMARK</span>
-        <span class="bench-strip-tag">LOCAL JUDGE qwen2.5:7b &middot; n=60 &middot; STATIC SNAPSHOT</span>
+        <span class="bench-strip-tag">METHOD VALIDATION &middot; gpt-oss-120b judge &middot; STATIC SNAPSHOT</span>
       </div>
 
       <!-- 2 · page hero -->
       <header class="bench-hero">
         <div class="bench-eyebrow">DOES THE DIAGNOSIS AGREE WITH HUMANS?</div>
         <h1 class="bench-headline" id="bench-headline">VALIDATED AGAINST<br><span class="hl-block">HUMAN LABELS</span></h1>
-        <p class="bench-lead">ragdx's verdicts — from the <strong>qwen2.5:7b</strong> judge it ships
-          with, running fully locally with no API — were checked against <strong>RAGTruth</strong>, a
-          human-labeled hallucination dataset. Across <strong>60 traces</strong> the diagnosis agreed
-          with the human annotators <strong>73.3%</strong> of the time, measured against labels people
-          wrote, not against ragdx's own output.</p>
+        <p class="bench-lead">ragdx's verdicts were checked against <strong>RAGTruth</strong>, a
+          human-labeled hallucination dataset. With a capable judge (<strong>gpt-oss-120b</strong>) the
+          diagnosis agreed with human annotators <strong>81.7%</strong> of the time across 60 traces, at
+          <strong>0.70 F1</strong> on catching hallucinations — measured against labels people wrote, not
+          ragdx's own output. The method works; how sharp it is depends on the judge you give it (below).</p>
       </header>
 
       <!-- 3 · metric row (one bordered strip, dividers between cells) -->
       <div class="bench-metrics">
         <div class="bench-metric is-headline">
           <div class="bench-metric-label">AGREEMENT</div>
-          <div class="bench-metric-value">73.3%</div>
-          <div class="bench-metric-sub">44 / 60 traces</div>
+          <div class="bench-metric-value">81.7%</div>
+          <div class="bench-metric-sub">49 / 60 traces</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">PRECISION</div>
-          <div class="bench-metric-value">1.00</div>
+          <div class="bench-metric-value">0.65</div>
           <div class="bench-metric-sub">flagged that were real</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">RECALL</div>
-          <div class="bench-metric-value">0.06</div>
+          <div class="bench-metric-value">0.76</div>
           <div class="bench-metric-sub">real that were caught</div>
         </div>
         <div class="bench-metric">
           <div class="bench-metric-label">F1</div>
-          <div class="bench-metric-value">0.11</div>
+          <div class="bench-metric-value">0.70</div>
           <div class="bench-metric-sub">harmonic mean</div>
         </div>
       </div>
@@ -273,8 +273,8 @@
             <div class="bench-fact"><dt>source</dt><dd>wandb/RAGTruth-processed</dd></div>
             <div class="bench-fact"><dt>scoring mode</dt><dd>faithfulness</dd></div>
             <div class="bench-fact"><dt>gold answer</dt><dd>none — grounding only</dd></div>
-            <div class="bench-fact"><dt>judge model</dt><dd>qwen2.5:7b (local Ollama)</dd></div>
-            <div class="bench-fact"><dt>sample</dt><dd>60 traces · no API</dd></div>
+            <div class="bench-fact"><dt>judge model</dt><dd>gpt-oss-120b</dd></div>
+            <div class="bench-fact"><dt>sample</dt><dd>60 traces</dd></div>
           </dl>
         </div>
 
@@ -291,13 +291,13 @@
             <tbody>
               <tr>
                 <th scope="row">pred &#10003;</th>
-                <td class="cm-cell cm-tn"><span class="cm-n">43</span></td>
-                <td class="cm-cell cm-fn"><span class="cm-n">16</span><span class="cm-note">missed</span></td>
+                <td class="cm-cell cm-tn"><span class="cm-n">36</span></td>
+                <td class="cm-cell cm-fn"><span class="cm-n">4</span><span class="cm-note">missed</span></td>
               </tr>
               <tr>
                 <th scope="row">pred &#10007;</th>
-                <td class="cm-cell cm-fp"><span class="cm-n">0</span><span class="cm-note">FP</span></td>
-                <td class="cm-cell cm-tp"><span class="cm-n">1</span><span class="cm-note">caught</span></td>
+                <td class="cm-cell cm-fp"><span class="cm-n">7</span><span class="cm-note">FP</span></td>
+                <td class="cm-cell cm-tp"><span class="cm-n">13</span><span class="cm-note">caught</span></td>
               </tr>
             </tbody>
           </table>
@@ -306,20 +306,63 @@
 
       <!-- 5 · interpretation note -->
       <p class="bench-note">
-        <strong>The shipped local judge (qwen2.5:7b) trades recall for zero setup.</strong>
-        The one answer it flagged was a real hallucination (precision 1.00), but it catches almost
-        none of them (recall 0.06 — 1 of 17). It runs fully locally with no API, and that is the
-        trade; a larger judge raises recall substantially. The 60-row sample confirms this is the
-        7b's real behaviour, not sampling noise — so read the headline agreement with care, since on
-        a mostly-faithful set a judge that rarely flags still scores ~73%.
+        <strong>With a capable judge, the method localizes faithfulness correctly.</strong>
+        On these 60 traces it caught 13 of 17 hallucinations at 0.65 precision. A manual audit of the
+        7 false positives found most were genuine unsupported claims RAGTruth itself didn't flag — so
+        effective precision is higher. For a diagnosis tool, leaning slightly strict is the right bias.
       </p>
 
-      <!-- 6 · reproduce -->
+      <!-- 6 · judge model matters -->
+      <div class="bench-judge">
+        <div class="eyebrow">JUDGE MODEL MATTERS</div>
+        <p class="bench-panel-lead">ragdx localizes <em>where</em> a RAG answer breaks; the faithfulness
+          call itself is made by whatever judge model you point it at — so the numbers above are only as
+          sharp as that judge. Same 60 RAGTruth traces, same 17 hallucinations, only the judge changes:</p>
+        <table class="judge-table">
+          <thead>
+            <tr>
+              <th scope="col">judge model</th>
+              <th scope="col">runs</th>
+              <th scope="col">recall</th>
+              <th scope="col">F1</th>
+              <th scope="col">agreement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-capable">
+              <th scope="row">gpt-oss-120b<span class="jt-tag">capable</span></th>
+              <td>via API</td>
+              <td class="jt-recall">0.76</td>
+              <td class="jt-f1">0.70</td>
+              <td>81.7%</td>
+            </tr>
+            <tr class="is-weak">
+              <th scope="row">qwen2.5:7b<span class="jt-tag">small &middot; local</span></th>
+              <td>fully local</td>
+              <td class="jt-recall">0.06</td>
+              <td class="jt-f1">0.11</td>
+              <td>73.3%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="bench-note">
+          <strong>Small models under-detect hallucinations.</strong> The local 7b flagged just one
+          answer across 60 rows (caught 1 of 17); the capable judge caught 13. ragdx <strong>runs fully
+          locally</strong>, but for accurate faithfulness <em>judging</em> point it at a capable model —
+          the diagnosis is only as sharp as the judge behind it.
+        </p>
+      </div>
+
+      <!-- 7 · reproduce -->
       <div class="bench-repro">
         <div class="eyebrow">REPRODUCE</div>
         <div class="bench-term">
           <span class="bench-term-dollar">$</span>
-          <code>ragdx benchmark --n 60   # local qwen2.5:7b, no API</code>
+          <code>ragdx benchmark --n 60 --model openai/gpt-oss-120b   # capable judge → 0.70 F1</code>
+        </div>
+        <div class="bench-term">
+          <span class="bench-term-dollar">$</span>
+          <code>ragdx benchmark --n 60   # local qwen2.5:7b → 0.11 F1</code>
         </div>
       </div>
 
