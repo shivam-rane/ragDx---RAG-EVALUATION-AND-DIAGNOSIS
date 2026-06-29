@@ -6,7 +6,7 @@
 
 When a RAG answer is wrong, ragdx tells you **which half broke** — the retriever or the generator — and the one fix that matters.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Tests](https://img.shields.io/badge/tests-116%20passing-brightgreen.svg)](tests/)
 [![Runs local](https://img.shields.io/badge/runs-100%25%20local-success.svg)](#-quickstart)
@@ -184,7 +184,7 @@ Issues and PRs welcome. The engine is small and well-tested — run `pytest -q` 
 
 ## 📄 License
 
-[MIT](LICENSE).
+**All rights reserved.** © 2026 Shivam Rane. This source is made publicly available for **viewing and academic reference only** — no permission is granted to use, copy, modify, distribute, sublicense, sell, or republish any part of it under another name without prior written permission. This project is associated with ongoing research intended for academic publication. See [LICENSE](LICENSE).
 
 <div align="center">
 
