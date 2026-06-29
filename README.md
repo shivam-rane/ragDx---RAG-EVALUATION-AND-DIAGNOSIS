@@ -190,4 +190,6 @@ Issues and feedback are welcome. As this is pre-publication research, code contr
 
 **Don't score your RAG. Diagnose it.**
 
+Created & maintained by [shivam-rane](https://github.com/shivam-rane).
+
 </div>
