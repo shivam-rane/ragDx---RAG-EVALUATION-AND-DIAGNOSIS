@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How many paid vacation days do full-time employees accrue per year?",
+    "expected_answer": "20 paid vacation days per year, rising to 25 after five years of service.",
+    "answerable": true
+  },
+  {
+    "question": "Who is eligible for paid parental leave, and how many weeks are provided?",
+    "expected_answer": "Employees with 12 months of continuous service are eligible for up to 12 weeks of paid parental leave.",
+    "answerable": true
+  },
+  {
+    "question": "How many days per week can employees work remotely under the hybrid work policy?",
+    "expected_answer": "Up to 3 days per week, with manager approval.",
+    "answerable": true
+  },
+  {
+    "question": "How long is the probationary period for new full-time hires?",
+    "expected_answer": "90 days.",
+    "answerable": true
+  },
+  {
+    "question": "What notice period must an employee give when resigning from a permanent role?",
+    "expected_answer": "30 days of written notice.",
+    "answerable": true
+  },
+  {
+    "question": "What is the company's 401(k) match?",
+    "expected_answer": "Up to 4% of the employee's salary.",
+    "answerable": true
+  },
+  {
+    "question": "What is the CEO's annual compensation?",
+    "expected_answer": "Not covered by the provided documents.",
+    "answerable": false
+  },
+  {
+    "question": "How much tuition reimbursement does the company offer for further education?",
+    "expected_answer": "Not covered by the provided documents.",
+    "answerable": false
+  }
+]
