@@ -1,218 +1,193 @@
-# ragdx
+<div align="center">
 
-**Diagnose *why* each RAG answer failed.** ragdx is not a scorer — it doesn't
-hand you a single number. For every answer your RAG pipeline produced, it decides
-pass/fail and, on failure, **localizes the blame to exactly one stage** so you
-know whether to fix your *retriever* or your *model*.
+# RAG·DX
 
-## The idea
+### Don't score your RAG. **Diagnose it.**
 
-One LLM call judges each answer on four signals — is the needed info
-**reachable** in the retrieved chunks, is the answer **faithful** (grounded) to
-them, is it **correct**, is it **complete** — and a deterministic tree turns
-those into a single verdict (order matters; the first failing check wins):
+When a RAG answer is wrong, ragdx tells you **which half broke** — the retriever or the generator — and the one fix that matters.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-116%20passing-brightgreen.svg)](tests/)
+[![Runs local](https://img.shields.io/badge/runs-100%25%20local-success.svg)](#-quickstart)
+[![Built with](https://img.shields.io/badge/built%20with-FastAPI%20%C2%B7%20scikit--learn%20%C2%B7%20Ollama-orange.svg)](#-tech--features)
+
+**[Quickstart](#-quickstart)** · **[How it works](#-how-it-works)** · **[Verdicts](#-the-verdicts)** · **[Validation](#-validation)** · **[Features](#-tech--features)**
+
+</div>
+
+<div align="center">
+  <img src="docs/hero.png" alt="ragdx — Where did it break? The diagnosis UI localizing a RAG failure to retrieval vs. generation." width="840">
+</div>
+
+---
+
+## The problem
+
+A RAG answer fails for exactly two reasons: **the retriever never found the evidence**, or **the model had the evidence and fumbled it**. Those failures need opposite fixes — and every other tool hands you a single similarity score and a shrug.
+
+**ragdx localizes the fault.** It reads the retrieved chunks *and* the generated answer, judges them against the question, and routes the result through a deterministic decision tree to a single, actionable verdict — `retrieval_miss`, `generation_failure`, and three more — each with the fix that actually applies.
+
+## 🔬 How the diagnosis flows
+
+```mermaid
+flowchart LR
+    Q(["Question"]) --> RAG["RAG endpoint<br/>(your system under test)"]
+    RAG -->|"retrieved chunks"| J["ragdx judge<br/>(one LLM call)"]
+    RAG -->|"generated answer"| J
+    J --> B{{"reachable · faithful<br/>correct · complete"}}
+    B --> TREE["deterministic<br/>verdict tree"]
+    TREE --> V(["Verdict + the fix"])
 ```
-not reachable  ──▶ retrieval_miss       (retrieval)  the info is in no chunk
-not faithful   ──▶ generation_failure   (generation) answer not grounded / invented
-not correct    ──▶ retrieval_noise      (retrieval)  info was there, model got distracted
-not complete   ──▶ incomplete           (depth)      correct but only partial
-else           ──▶ healthy              (none)
+
+The LLM produces four boolean **signals**; Python pins the **classification**. The judge never picks the verdict — the tree does. (More in [How it works](#-how-it-works).)
+
+## 🧭 The verdicts
+
+| | Verdict | What it means | The fix |
+|---|---|---|---|
+| 🟥 | `retrieval_miss` | The info needed for the answer is in **no** retrieved chunk. | Fix retrieval: chunking, embeddings, or top-k. Prompt/model changes won't help. |
+| 🟧 | `retrieval_noise` | The info **was** retrieved, but the answer is wrong — distracted by irrelevant chunks. | Fix ranking: add a reranker or relevance filter. |
+| 🟪 | `generation_failure` | The chunks support an answer, but the model **contradicts or invents** facts. | Fix generation: tighten the prompt or change the model. |
+| 🟨 | `incomplete` | Correct but **partial** — it misses part of what the question asks. | Increase retrieval depth (top-k) or prompt for full coverage. |
+| 🟩 | `healthy` | Reachable, faithful, correct, and complete. | Nothing to fix. |
+
+## 🌳 The decision tree
+
+The same four signals always route to the same verdict — first failing check wins, so every failure is localized to one stage:
+
+```mermaid
+flowchart TD
+    A{"reachable?"} -->|"no"| RM["retrieval_miss"]
+    A -->|"yes"| B{"faithful?"}
+    B -->|"no"| GF["generation_failure"]
+    B -->|"yes"| C{"correct?"}
+    C -->|"no"| RN["retrieval_noise"]
+    C -->|"yes"| D{"complete?"}
+    D -->|"no"| IN["incomplete"]
+    D -->|"yes"| H["healthy"]
+
+    classDef miss  fill:#e5484d,stroke:#111,color:#fff;
+    classDef noise fill:#f76b15,stroke:#111,color:#fff;
+    classDef gen   fill:#8e4ec6,stroke:#111,color:#fff;
+    classDef inc   fill:#ffb224,stroke:#111,color:#111;
+    classDef ok    fill:#30a46c,stroke:#111,color:#fff;
+    class RM miss
+    class RN noise
+    class GF gen
+    class IN inc
+    class H ok
 ```
 
-| Verdict | Stage | Fix |
-| --- | --- | --- |
-| `retrieval_miss` | retrieval | Fix retrieval: chunking, embeddings, or top-k. Prompt/model changes won't help. |
-| `retrieval_noise` | retrieval | Fix ranking: add a reranker or relevance filter. |
-| `generation_failure` | generation | Fix generation: tighten the prompt or change the model. |
-| `incomplete` | depth | Increase retrieval depth (top-k) or prompt for full coverage. |
-| `healthy` | none | Nothing to fix. |
+## 🚀 Quickstart
 
-The payoff is the headline: *"7 of 9 failures are retrieval-side — your retriever
-is the bottleneck, not your model."*
-
-## Install
+> **Runs 100% local with [Ollama](https://ollama.com) — no API key, nothing leaves your machine.** Or point it at any OpenAI-compatible endpoint.
 
 ```bash
-pip install -e .                 # core
-pip install -e ".[dev,web]"      # + tests (dev) and the web UI / API (web)
+# 1 · Install (with the web UI extras)
+git clone https://github.com/YOUR-USERNAME/ragdx.git && cd ragdx
+pip install -e ".[web]"
 ```
-
-Requires Python 3.10+.
-
-## Configure
-
-ragdx talks to **any OpenAI-compatible endpoint** (hosted or local) via the
-`openai` SDK. Copy `.env.example` to `.env` and set `RAGDX_BASE_URL`,
-`RAGDX_API_KEY`, `RAGDX_MODEL`, `RAGDX_API_STYLE` (`OPENAI_*` accepted as a
-fallback). The file has commented examples for a hosted API, Ollama, and vLLM.
-
-## Run it — three ways
 
 ```bash
-# 1. Verify your config: one tiny call, prints OK or the exact error + fix.
-ragdx check
-
-# 2. Diagnose a file of traces; exits nonzero if any failed (handy for CI).
-ragdx eval data/sample_traces.json
-ragdx eval traces.json --out report.md --json report.json
-
-# 3. Explore in the browser (the RAG·DX web instrument).
-uvicorn server:app --port 8000      # then open http://localhost:8000/
+# 2 · Configure the judge endpoint
+cp .env.example .env
+ollama pull qwen2.5:7b      # for the local path
 ```
 
-`ragdx eval` prints a color-coded report (verdict, which stage is at fault, why +
-fix, generated vs expected, and the retrieved chunks with the answer-bearing one
-marked) and writes Markdown/JSON exports with `--out` / `--json`. The web app
-(`server.py` + `web/`) renders the same diagnosis from a textarea or file upload,
-with a config readout and connection check — it calls the same pipeline, so it
-never re-judges.
-
-There's also `ragdx demo` for a fully *live* run (retrieve with TF-IDF, generate,
-then diagnose) over a knowledge base — see `ragdx demo --help`.
-
-## Trace format
-
-Input is a **JSON array of traces**. Each trace:
-
-```json
-{
-  "id": "annual-leave-count",
-  "question": "How many paid annual leave days do full-time employees get?",
-  "expected_answer": "20 paid annual leave days per year.",
-  "retrieved_chunks": [
-    {"text": "Annual leave must be requested two weeks in advance.", "score": 0.39}
-  ],
-  "generated_answer": "Full-time employees get 15 paid annual leave days per year."
-}
+```ini
+# .env  — local default (Ollama). For a hosted API, set all three.
+RAGDX_BASE_URL=http://localhost:11434/v1
+RAGDX_MODEL=qwen2.5:7b
+RAGDX_API_KEY=ollama        # local servers ignore it; real APIs need a key
 ```
-
-- `question` — the user's question.
-- `expected_answer` — the reference answer.
-- `retrieved_chunks` — the chunks your pipeline retrieved and fed the generator,
-  each `{text, score}` (scores are shown in the report; plain strings also work).
-- `generated_answer` — what your generator produced.
-
-Field aliases are accepted (`query`, `contexts`/`retrieved`, `response`), so many
-existing eval dumps load without reshaping. See `data/sample_traces.json` for six
-worked HR-policy examples spanning every verdict.
-
-## Diagnose your own RAG system
-
-You don't have to hand-write trace JSON. Give ragdx two functions from your own
-stack and it drives them over your test cases, captures the traces, and
-diagnoses them. **ragdx calls your functions — it never owns your vector DB,
-embeddings, or model.**
-
-```python
-from ragdx.capture import capture_and_diagnose
-from ragdx.pipeline import summarize
-from ragdx.report import print_report
-
-def retrieve(question):            # YOUR retriever
-    hits = my_vectorstore.search(question, k=5)
-    return [{"text": h.text, "score": h.score} for h in hits]   # str | dict | object
-
-def generate(question, chunks):    # YOUR generator (chunks = the items retrieve returned)
-    return my_llm(build_prompt(question, chunks))
-
-cases = [{"question": "...", "expected_answer": "..."}]   # or a JSON/JSONL path
-results = capture_and_diagnose(cases, retrieve, generate, k=5)
-print_report(results, summarize(results))
-```
-
-That's the whole interface — **it works for any pipeline because ragdx only calls
-your two functions.** `retrieve(question)` returns chunks (plain strings, or
-objects/dicts with a text field and an optional `score` — ragdx normalizes them);
-`generate(question, chunks)` is handed back **the same top-k items `retrieve`
-returned** and returns the answer string (use `from ragdx.capture import chunk_text`
-to pull text from any chunk shape). Capture runs with bounded concurrency,
-preserves order, and turns a per-case error into a captured trace rather than
-crashing the batch. See `examples/capture_generic.py` for a runnable end-to-end.
-
-**Writing the test set.** `cases` is a list of `{question, expected_answer}` (or a
-JSON/JSONL path). Keep expected answers **tight and specific**, use **representative
-real queries**, and include some questions your knowledge base **cannot** answer —
-those exercise `retrieval_miss`. See `data/cases_template.json` for an annotated
-starting point.
-
-**Or auto-generate the test set from your documents.** Point an LLM at your source
-docs and it writes the `{question, expected_answer}` pairs for you — including
-deliberately *unanswerable* probes to test retrieval:
 
 ```bash
-ragdx gen-testset --docs ./handbook.md --out cases.json   # a file or a directory
-# skim/edit cases.json (recommended — see note below), then run it against your RAG:
-ragdx run --url http://localhost:8100/ask --cases cases.json
+# 3 · Start the two servers (separate terminals)
+uvicorn server:app --port 8000          # ragdx web UI
+uvicorn demo_rag.app:app --port 8100    # a demo RAG system to diagnose
+
+# 4 · Open the UI
+#    → http://localhost:8000
 ```
 
-`ragdx run` accepts either `--url` (a RAG endpoint that takes `{question}` and returns
-`{chunks, answer}`) or `--module` (a Python `(retrieve_fn, generate_fn)` factory). The
-**same flow is in the web app** under the *Live endpoint* tab: paste your docs →
-*Generate test set* → edit → *Run diagnosis*.
-
-> Review the generated set before running. Probe quality depends on the model — a
-> weak model may label a *covered* topic "unanswerable" (which then shows up as
-> `retrieval_noise`, not `retrieval_miss`). Use a stronger model for generation with
-> `gen-testset --model …`, and skim the unanswerable probes to confirm they're really
-> outside your corpus.
-
-Prefer to split capture from diagnosis? `capture_traces(...)` returns `Trace`
-objects, and `capture_records(...)` returns raw dicts you can dump to a file and
-diagnose later with `ragdx eval`.
-
-**From the CLI** — put `retrieve`/`generate` (or `retrieve_fn`/`generate_fn`) in
-a module, then:
+<details>
+<summary><b>Prefer the CLI?</b></summary>
 
 ```bash
-ragdx capture --cases cases.json --module mymodule --out traces.json   # capture only
-ragdx run     --cases cases.json --module mymodule                     # capture + diagnose
+ragdx check          # verify your endpoint is reachable
+ragdx demo           # diagnose the built-in sample traces
+ragdx run    --cases data/cases_template.json --module demo_rag.ragdx_client:make_pipeline
+ragdx benchmark --n 60        # validate against human labels (see Validation)
 ```
+</details>
 
-`--module mymodule` imports `mymodule.py` from the current directory; use
-`--module mymodule:make` if you expose a factory returning `(retrieve_fn, generate_fn)`.
+## 🎛️ The three input modes
 
-### Framework shortcuts
+| Mode | Use it when |
+|---|---|
+| **Sample** | Kick the tires — built-in HR-policy traces spanning every verdict. Just hit Run. |
+| **Traces** | You have logs — paste/upload `{question, expected_answer, retrieved_chunks, generated_answer}` JSON. |
+| **Live endpoint** | Diagnose a running system — ragdx POSTs each question to your RAG service and judges the response. |
 
-If you use LangChain or LlamaIndex, thin adapters build the two functions for you
-(optional deps — installed only if you use them):
+> ⚠️ **Live mode requires your endpoint to return the retrieved chunks**, not just an answer. Those chunks are exactly what lets ragdx tell a retrieval failure apart from a generation one.
 
-```python
-from ragdx.integrations.langchain import from_langchain
-retrieve_fn, generate_fn = from_langchain(retriever, chain)     # chain has .invoke
+<div align="center">
+  <img src="docs/diagnosis.png" alt="ragdx diagnosis output — a per-trace verdict localizing the failure to retrieval or generation, with the fix that applies." width="840">
+</div>
 
-from ragdx.integrations.llamaindex import from_llamaindex
-retrieve_fn, generate_fn = from_llamaindex(query_engine)        # has .retrieve + .query
-```
+## 📊 Validation
 
-Then pass them to `capture_and_diagnose` exactly as above. See
-`examples/capture_langchain.py` and `examples/capture_llamaindex.py`. These are
-shortcuts over the same generic path — nothing the adapters do is privileged.
+ragdx is measured against **[RAGTruth](https://huggingface.co/datasets/wandb/RAGTruth-processed)**, an independent, human-labeled hallucination dataset — so the "right answer" comes from people, not from ragdx.
 
-## Develop
+<div align="center">
+  <img src="docs/benchmark.png" alt="ragdx benchmark page — validated against human labels on RAGTruth." width="840">
+</div>
 
-```bash
-pip install -e ".[dev]"
-pytest        # the core (verdict tree, normalization, parsing, pipeline, report, cli) runs offline
-```
+**With a capable judge (gpt-oss-120b): `0.70 F1` · `81.7%` agreement** on 60 traces (49/60). The method correctly localizes faithfulness when the judge can actually detect hallucination.
 
-## Layout
+> ℹ️ The 120b figures are from a **prior engine version**; a controlled re-run on the current engine is pending (gated, one-step — see [`benchmark/README.md`](benchmark/README.md)). They're carried forward honestly, not presented as a fresh number.
 
-```
-src/ragdx/
-  models.py      Trace / Judgment / Verdict / Result / RetrievedChunk (+ from_raw aliasing, scored chunks)
-  judge.py       JUDGE_PROMPT + diagnose(trace) -> Judgment   (the single-call core)
-  verdict.py     compute_verdict() tree + VERDICT_META + fault_stage()
-  retrieval.py   TF-IDF Retriever (default) with an optional remote-embeddings path
-  pipeline.py    run_trace_dicts / run_traces / run_live / summarize (bounded concurrency, never crashes)
-  capture.py     capture_traces / capture_records / capture_and_diagnose (drive YOUR retrieve/generate)
-  integrations/  optional thin adapters: from_langchain(), from_llamaindex()
-  llm.py         chat() over any OpenAI-compatible endpoint + extract_json()
-  config.py      env-based Settings (base_url / api_key / model / api_style)
-  report.py      rich terminal report + to_markdown / to_json + chunk_items()
-  cli.py         `ragdx eval` / `capture` / `run` / `demo` / `check` / `version`
-server.py              FastAPI adapter: /config /check /diagnose, serves web/
-examples/              capture_generic.py + capture_langchain/llamaindex.py stubs
-web/                   RAG·DX web instrument (index.html / styles.css / app.js)
-data/sample_traces.json   six HR-policy traces, one per verdict
-```
+**The judge matters — and we measured it.** Same 60 traces, swap only the judge:
+
+| Judge | Runs | Recall | F1 | Agreement |
+|---|---|---:|---:|---:|
+| **gpt-oss-120b** · capable | via API | **0.76** | **0.70** | 81.7% |
+| **qwen2.5:7b** · small, local | fully local | 0.06 | 0.11 | 73.3% |
+
+Small models **under-detect** hallucinations: the local 7b flagged just one answer in 60 (caught 1 of 17), where the capable judge caught 13. The takeaway is the whole point —
+
+> **The method works; its accuracy depends on the judge you give it.** ragdx runs fully locally, but for accurate faithfulness *judging*, point it at a capable model. *(The two rows differ in both judge and engine version, so this is indicative, not a controlled A/B — the pending re-run closes that out.)*
+
+## ⚙️ How it works
+
+The diagnosis is split so the verdict is **logic, not vibes**:
+
+- **The LLM judges** — one call returns four signals about the answer: `reachable`, `faithful`, `correct`, `complete` (plus the chunk it's grounded in and a short rationale).
+- **Python pins the classification** — `compute_verdict` is a pure, total function over those signals (the [decision tree](#-the-decision-tree) above). Same judgment in → same verdict out, every time.
+- **An abstention guard** keeps an honest *"I don't know"* from being mislabeled a hallucination — it routes to `retrieval_miss`/`incomplete`, never `generation_failure`, and a correct refusal of an unanswerable question reads as `healthy`.
+
+The web layer adds **zero** diagnosis logic — it renders exactly what the engine decided and cannot re-judge.
+
+## 🧱 Tech / features
+
+- **Provider-agnostic** — any OpenAI-compatible endpoint (OpenAI, Groq, Together, vLLM, **Ollama**…).
+- **Fully local** — run end-to-end on Ollama with no API key; nothing leaves your machine.
+- **Deterministic** — `temperature 0` + a fixed seed, so two runs on the same questions agree.
+- **Validated** — measured against human labels on RAGTruth, with the judge-dependency reported openly.
+- **116 tests** — the engine logic (verdict tree, abstention guard, JSON parsing) is pinned.
+- **Polished UI** — Brutalist × Signal design, dark / light themes, keyboard-accessible.
+
+## 🤝 Contributing
+
+Issues and PRs welcome. The engine is small and well-tested — run `pytest -q` (116 tests) before sending a change, and keep diagnosis logic in `src/ragdx/` (the web layer stays a thin renderer).
+
+## 📄 License
+
+[MIT](LICENSE).
+
+<div align="center">
+
+**Don't score your RAG. Diagnose it.**
+
+</div>
