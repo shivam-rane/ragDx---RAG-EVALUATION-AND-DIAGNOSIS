@@ -180,7 +180,7 @@ The web layer adds **zero** diagnosis logic — it renders exactly what the engi
 
 ## 🤝 Contributing
 
-Issues and PRs welcome. The engine is small and well-tested — run `pytest -q` (116 tests) before sending a change, and keep diagnosis logic in `src/ragdx/` (the web layer stays a thin renderer).
+Issues and feedback are welcome. As this is pre-publication research, code contributions are by prior arrangement only — please open an issue to discuss before any code changes.
 
 ## 📄 License
 
